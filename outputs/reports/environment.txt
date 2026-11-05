@@ -1,0 +1,40 @@
+B1-Framingham 运行环境记录
+========================================
+生成时间: 2026-11-06 00:17:59
+Python: 3.12.10
+Platform: Windows-11-10.0.26100-SP0
+numpy: 2.5.4
+pandas: 3.1.1
+scikit-learn: 1.9.1
+matplotlib: 3.11.2
+b1-framingham: 0.1.0
+数据文件: D:\Study\机器学习\FinalWork\B1-Framingham\data\raw\framingham.csv
+数据 SHA-256: 63618ce2dcbef80363ca7fbe4fba3214b5d5976d7fbd96e53b783e5b32a83e06
+
+pip freeze:
+# Editable install with no version control (b1-framingham==0.1.0)
+-e d:\study\机器学习\finalwork\b1-framingham
+cloudpickle==3.1.2
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+iniconfig==2.3.1
+joblib==1.6.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+narwhals==2.28.0
+numpy==2.5.4
+packaging==26.3
+pandas==3.1.1
+pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+PyYAML==6.0.3
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.7.0
+tzdata==2026.6

@@ -1,0 +1,85 @@
+project:
+  name: B1-Framingham
+  target_column: TenYearCHD
+
+paths:
+  data: data/raw/framingham.csv
+  output: outputs
+
+split:
+  test_size: 0.2
+  stratify: true
+  random_state: 2026
+
+features:
+  continuous:
+    - age
+    - cigsPerDay
+    - totChol
+    - sysBP
+    - diaBP
+    - BMI
+    - heartRate
+    - glucose
+  categorical:
+    - male
+    - education
+    - currentSmoker
+    - BPMeds
+    - prevalentStroke
+    - prevalentHyp
+    - diabetes
+  key_clinical:
+    - age
+    - cigsPerDay
+    - totChol
+    - sysBP
+    - diaBP
+    - BMI
+    - heartRate
+    - glucose
+
+experiment:
+  main_missing_rates: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  extension_missing_rates: [0.1, 0.2, 0.3, 0.4, 0.5]
+  pilot_mask_seeds: [42]
+  main_mask_seeds: [42, 43, 44, 45, 46]
+  extension_mask_seeds: [42, 43, 44]
+  main_pattern: mcar_all_features
+  extension_patterns:
+    - mcar_all_features
+    - concentrated_key_features
+
+imputers:
+  median_mode:
+    numeric_strategy: median
+    categorical_strategy: most_frequent
+  knn:
+    n_neighbors: 5
+    weights: distance
+  iterative:
+    estimator: BayesianRidge
+    initial_strategy: median
+    max_iter: 10
+
+models:
+  logistic_regression:
+    max_iter: 2000
+    solver: lbfgs
+    class_weight: null
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 2
+    n_jobs: -1
+    class_weight: null
+  mlp:
+    hidden_layer_sizes: [32, 16]
+    activation: relu
+    max_iter: 500
+    early_stopping: true
+
+metrics:
+  primary: roc_auc
+  threshold: 0.5
+  degradation_drop: 0.05
+  rebound_tolerance: 0.02

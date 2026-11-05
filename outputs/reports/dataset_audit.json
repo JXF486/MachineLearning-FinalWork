@@ -1,0 +1,248 @@
+{
+  "n_rows": 4240,
+  "n_feature_cols": 15,
+  "feature_cols": [
+    "age",
+    "cigsPerDay",
+    "totChol",
+    "sysBP",
+    "diaBP",
+    "BMI",
+    "heartRate",
+    "glucose",
+    "male",
+    "education",
+    "currentSmoker",
+    "BPMeds",
+    "prevalentStroke",
+    "prevalentHyp",
+    "diabetes"
+  ],
+  "target_col": "TenYearCHD",
+  "per_column": {
+    "age": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 39,
+      "min": 32.0,
+      "max": 70.0,
+      "median": 49.0,
+      "q1": 42.0,
+      "q3": 56.0
+    },
+    "cigsPerDay": {
+      "dtype": "float64",
+      "missing_count": 29,
+      "missing_rate": 0.006839622641509434,
+      "n_unique": 33,
+      "min": 0.0,
+      "max": 70.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 20.0
+    },
+    "totChol": {
+      "dtype": "float64",
+      "missing_count": 50,
+      "missing_rate": 0.01179245283018868,
+      "n_unique": 248,
+      "min": 107.0,
+      "max": 696.0,
+      "median": 234.0,
+      "q1": 206.0,
+      "q3": 263.0
+    },
+    "sysBP": {
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 234,
+      "min": 83.5,
+      "max": 295.0,
+      "median": 128.0,
+      "q1": 117.0,
+      "q3": 144.0
+    },
+    "diaBP": {
+      "dtype": "float64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 146,
+      "min": 48.0,
+      "max": 142.5,
+      "median": 82.0,
+      "q1": 75.0,
+      "q3": 90.0
+    },
+    "BMI": {
+      "dtype": "float64",
+      "missing_count": 19,
+      "missing_rate": 0.004481132075471698,
+      "n_unique": 1364,
+      "min": 15.54,
+      "max": 56.8,
+      "median": 25.4,
+      "q1": 23.07,
+      "q3": 28.04
+    },
+    "heartRate": {
+      "dtype": "float64",
+      "missing_count": 1,
+      "missing_rate": 0.0002358490566037736,
+      "n_unique": 73,
+      "min": 44.0,
+      "max": 143.0,
+      "median": 75.0,
+      "q1": 68.0,
+      "q3": 83.0
+    },
+    "glucose": {
+      "dtype": "float64",
+      "missing_count": 388,
+      "missing_rate": 0.09150943396226414,
+      "n_unique": 143,
+      "min": 40.0,
+      "max": 394.0,
+      "median": 78.0,
+      "q1": 71.0,
+      "q3": 87.0
+    },
+    "male": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 1.0
+    },
+    "education": {
+      "dtype": "float64",
+      "missing_count": 105,
+      "missing_rate": 0.024764150943396228,
+      "n_unique": 4,
+      "min": 1.0,
+      "max": 4.0,
+      "median": 2.0,
+      "q1": 1.0,
+      "q3": 3.0
+    },
+    "currentSmoker": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 1.0
+    },
+    "BPMeds": {
+      "dtype": "float64",
+      "missing_count": 53,
+      "missing_rate": 0.0125,
+      "n_unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0
+    },
+    "prevalentStroke": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0
+    },
+    "prevalentHyp": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 1.0
+    },
+    "diabetes": {
+      "dtype": "int64",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "n_unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0
+    }
+  },
+  "target": {
+    "n_positive": 644,
+    "n_negative": 3596,
+    "positive_rate": 0.15188679245283018,
+    "negative_rate": 0.8481132075471698,
+    "n_missing": 0,
+    "n_classes": 2
+  },
+  "duplicate_rows": 0,
+  "total_feature_cells": 63600,
+  "total_missing_cells": 645,
+  "natural_missing_rate_overall": 0.010141509433962264,
+  "continuous_cols": [
+    "age",
+    "cigsPerDay",
+    "totChol",
+    "sysBP",
+    "diaBP",
+    "BMI",
+    "heartRate",
+    "glucose"
+  ],
+  "categorical_cols": [
+    "male",
+    "education",
+    "currentSmoker",
+    "BPMeds",
+    "prevalentStroke",
+    "prevalentHyp",
+    "diabetes"
+  ],
+  "reference_check": {
+    "reference": {
+      "n_rows": 4240,
+      "n_cols": 16,
+      "positive": 644,
+      "positive_rate": 0.152
+    },
+    "checks": {
+      "rows_match_reference": true,
+      "cols_match_reference": true,
+      "positive_count_match_reference": true,
+      "positive_rate_close_to_reference": true
+    },
+    "note": "参考值仅用于版本核对；不一致时记录差异并交项目负责人确认，不自动替换数据。"
+  },
+  "sha256": "63618ce2dcbef80363ca7fbe4fba3214b5d5976d7fbd96e53b783e5b32a83e06",
+  "dropped_index_cols": [],
+  "source_path": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\data\\raw\\framingham.csv",
+  "versions": {
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "numpy_version": "2.5.4",
+    "pandas_version": "3.1.1",
+    "scikit_learn_version": "1.9.1",
+    "matplotlib_version": "3.11.2",
+    "b1_framingham_version": "0.1.0"
+  },
+  "config_feature_match": true
+}

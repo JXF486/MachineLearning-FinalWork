@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# 原始数据（教学 CSV 不入库；SOURCE.md 与审计结果保留）
+data/raw/framingham.csv
+
+# 日志与临时运行文件（最终提交时单独打包，不入 Git）
+outputs/logs/*.log
+
+# 模型缓存
+*.joblib
+*.pkl
+
+# 系统文件
+.DS_Store
+Thumbs.db
