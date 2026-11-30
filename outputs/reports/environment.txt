@@ -8,7 +8,7 @@ pandas: 3.1.1
 scikit-learn: 1.9.1
 matplotlib: 3.11.2
 b1-framingham: 0.1.0
-数据文件: D:\Study\机器学习\FinalWork\B1-Framingham\data\raw\framingham.csv
+数据文件: data\raw\framingham.csv
 数据 SHA-256: 63618ce2dcbef80363ca7fbe4fba3214b5d5976d7fbd96e53b783e5b32a83e06
 
 pip freeze:

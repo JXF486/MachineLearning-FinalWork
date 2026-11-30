@@ -33,28 +33,28 @@
     ]
   },
   "results_csv": {
-    "main": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\tables\\main_pilot_results.csv",
-    "extension": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\tables\\extension_pilot_results.csv"
+    "main": "outputs\\tables\\main_pilot_results.csv",
+    "extension": "outputs\\tables\\extension_pilot_results.csv"
   },
   "logs": {
-    "main": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\logs\\main_pilot_20261106_001759.log",
-    "extension": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\logs\\extension_pilot_20261106_001842.log"
+    "main": "outputs\\logs\\main_pilot_20261106_001759.log",
+    "extension": "outputs\\logs\\extension_pilot_20261106_001842.log"
   },
   "summary_tables": {
-    "main_summary_by_rate.csv": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\tables\\main_summary_by_rate.csv",
-    "main_degradation_boundaries.csv": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\tables\\main_degradation_boundaries.csv",
-    "extension_summary_by_pattern.csv": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\tables\\extension_summary_by_pattern.csv",
-    "extension_degradation_boundaries.csv": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\tables\\extension_degradation_boundaries.csv",
-    "imputation_error_summary.csv": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\tables\\imputation_error_summary.csv"
+    "main_summary_by_rate.csv": "outputs\\tables\\main_summary_by_rate.csv",
+    "main_degradation_boundaries.csv": "outputs\\tables\\main_degradation_boundaries.csv",
+    "extension_summary_by_pattern.csv": "outputs\\tables\\extension_summary_by_pattern.csv",
+    "extension_degradation_boundaries.csv": "outputs\\tables\\extension_degradation_boundaries.csv",
+    "imputation_error_summary.csv": "outputs\\tables\\imputation_error_summary.csv"
   },
   "figures": {
-    "03_main_auc_by_model_imputer": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\figures\\03_main_auc_by_model_imputer.png",
-    "04_main_accuracy_curves": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\figures\\04_main_accuracy_curves.png",
-    "05_main_balanced_accuracy_curves": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\figures\\05_main_balanced_accuracy_curves.png",
-    "06_extension_auc_pattern_comparison": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\figures\\06_extension_auc_pattern_comparison.png",
-    "07_imputation_error_curves": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\figures\\07_imputation_error_curves.png"
+    "03_main_auc_by_model_imputer": "outputs\\figures\\03_main_auc_by_model_imputer.png",
+    "04_main_accuracy_curves": "outputs\\figures\\04_main_accuracy_curves.png",
+    "05_main_balanced_accuracy_curves": "outputs\\figures\\05_main_balanced_accuracy_curves.png",
+    "06_extension_auc_pattern_comparison": "outputs\\figures\\06_extension_auc_pattern_comparison.png",
+    "07_imputation_error_curves": "outputs\\figures\\07_imputation_error_curves.png"
   },
-  "environment_report": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\outputs\\reports\\environment.txt",
+  "environment_report": "outputs\\reports\\environment.txt",
   "failures": [],
   "note": "Pilot 仅验证方案可执行；单种子结果不作为最终科学结论；正式多种子实验需用户授权。"
 }

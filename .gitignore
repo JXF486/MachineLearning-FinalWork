@@ -11,11 +11,8 @@ dist/
 # Notebook checkpoints
 .ipynb_checkpoints/
 
-# 原始数据（教学 CSV 不入库；SOURCE.md 与审计结果保留）
+# 原始数据（教学 CSV 不入库；SOURCE.md 与审计结果保留，clone 后运行 scripts/download_data.py 还原）
 data/raw/framingham.csv
-
-# 日志与临时运行文件（最终提交时单独打包，不入 Git）
-outputs/logs/*.log
 
 # 模型缓存
 *.joblib

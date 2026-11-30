@@ -234,7 +234,7 @@
   },
   "sha256": "63618ce2dcbef80363ca7fbe4fba3214b5d5976d7fbd96e53b783e5b32a83e06",
   "dropped_index_cols": [],
-  "source_path": "D:\\Study\\机器学习\\FinalWork\\B1-Framingham\\data\\raw\\framingham.csv",
+  "source_path": "data/raw/framingham.csv",
   "versions": {
     "python_version": "3.12.10",
     "platform": "Windows-11-10.0.26100-SP0",
