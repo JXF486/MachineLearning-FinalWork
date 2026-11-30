@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-11-06 00:19:29",
+  "timestamp": "2026-11-30 17:41:16",
   "mask_seed": 42,
   "phase": "both",
   "pilot": true,
-  "total_combinations": 180,
-  "success": 180,
+  "total_combinations": 162,
+  "success": 162,
   "failed": 0,
-  "expected": 180,
+  "expected": 162,
   "split_summary": {
     "test_size": 0.2,
-    "random_state": 2026,
+    "random_state": 42,
     "stratify": true,
     "n_train": 3392,
     "n_test": 848,
@@ -18,43 +18,43 @@
     "train_positive_rate": 0.15182783018867924,
     "test_positive_rate": 0.15212264150943397,
     "train_index_head": [
-      2343,
-      547,
-      3989,
-      631,
-      2056
+      3029,
+      754,
+      1266,
+      3407,
+      433
     ],
     "test_index_head": [
-      2913,
-      16,
-      412,
-      1042,
-      2495
+      3996,
+      1593,
+      1272,
+      3772,
+      821
     ]
   },
   "results_csv": {
-    "main": "outputs\\tables\\main_pilot_results.csv",
-    "extension": "outputs\\tables\\extension_pilot_results.csv"
+    "main": "outputs/tables/main_pilot_results.csv",
+    "extension": "outputs/tables/extension_pilot_results.csv"
   },
   "logs": {
-    "main": "outputs\\logs\\main_pilot_20261106_001759.log",
-    "extension": "outputs\\logs\\extension_pilot_20261106_001842.log"
+    "main": "outputs/logs/main_pilot_20261130_173954.log",
+    "extension": "outputs/logs/extension_pilot_20261130_174038.log"
   },
   "summary_tables": {
-    "main_summary_by_rate.csv": "outputs\\tables\\main_summary_by_rate.csv",
-    "main_degradation_boundaries.csv": "outputs\\tables\\main_degradation_boundaries.csv",
-    "extension_summary_by_pattern.csv": "outputs\\tables\\extension_summary_by_pattern.csv",
-    "extension_degradation_boundaries.csv": "outputs\\tables\\extension_degradation_boundaries.csv",
-    "imputation_error_summary.csv": "outputs\\tables\\imputation_error_summary.csv"
+    "main_summary_by_rate.csv": "outputs/tables/main_summary_by_rate.csv",
+    "main_degradation_boundaries.csv": "outputs/tables/main_degradation_boundaries.csv",
+    "extension_summary_by_pattern.csv": "outputs/tables/extension_summary_by_pattern.csv",
+    "extension_degradation_boundaries.csv": "outputs/tables/extension_degradation_boundaries.csv",
+    "imputation_error_summary.csv": "outputs/tables/imputation_error_summary.csv"
   },
   "figures": {
-    "03_main_auc_by_model_imputer": "outputs\\figures\\03_main_auc_by_model_imputer.png",
-    "04_main_accuracy_curves": "outputs\\figures\\04_main_accuracy_curves.png",
-    "05_main_balanced_accuracy_curves": "outputs\\figures\\05_main_balanced_accuracy_curves.png",
-    "06_extension_auc_pattern_comparison": "outputs\\figures\\06_extension_auc_pattern_comparison.png",
-    "07_imputation_error_curves": "outputs\\figures\\07_imputation_error_curves.png"
+    "03_main_auc_by_model_imputer": "outputs/figures/03_main_auc_by_model_imputer.png",
+    "04_main_accuracy_curves": "outputs/figures/04_main_accuracy_curves.png",
+    "05_main_balanced_accuracy_curves": "outputs/figures/05_main_balanced_accuracy_curves.png",
+    "06_extension_auc_pattern_comparison": "outputs/figures/06_extension_auc_pattern_comparison.png",
+    "07_imputation_error_curves": "outputs/figures/07_imputation_error_curves.png"
   },
-  "environment_report": "outputs\\reports\\environment.txt",
+  "environment_report": "outputs/reports/environment.txt",
   "failures": [],
   "note": "Pilot 仅验证方案可执行；单种子结果不作为最终科学结论；正式多种子实验需用户授权。"
 }

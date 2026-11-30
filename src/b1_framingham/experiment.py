@@ -1,9 +1,12 @@
 """主实验（MCAR）与扩展实验（缺失位置对照）的统一调度与结果落盘。
 
-执行口径（冻结，详见 docs/experiment_protocol.md）：
-- 一次固定分层划分（split seed=2026）；划分后分别对训练/测试集生成掩码。
+执行口径（冻结，详见 docs/experiment_protocol.md；2026-11-30 已按 Word 方案统一）：
+- 一次固定分层划分（split_seed=42，Word 方案 §5.1）；划分后分别对训练/测试集生成掩码。
+- 模型随机状态固定 model_seed=2026（Word 方案 §5.1），不随 mask_seed 变化。
 - 同一 (mask_seed, rate, pattern) 的掩码只生成一次，被全部插补方法与模型共用。
 - 预处理器只在训练集 fit；测试集仅 transform 与预测。
+- 0% 基线：数据不随 mask_seed 变化，仅首个 mask_seed 实际训练，其余种子按
+  执行指南 §3.4 复用结果并标记 is_reused_baseline=True，不计作独立重复。
 - 每组评估一行结果；失败记录 status=failed 与 error_message，不静默跳过。
 - Pilot 使用 pilot_mask_seeds（默认 [42]）；正式实验由用户授权后另行运行。
 """
@@ -31,7 +34,6 @@ from b1_framingham.preprocessing import (
 )
 from b1_framingham.split import make_train_test_split
 from b1_framingham.utils import (
-    derive_model_seed,
     get_versions,
     local_timestamp,
     setup_logger,
@@ -211,8 +213,13 @@ def run_experiment(
     done = failed = 0
     t_start = time.perf_counter()
 
+    # 模型随机状态固定（Word 方案 §5.1：model_seed=2026，不随 mask_seed 变化）
+    model_seed = int(config["models"]["model_seed"])
+    # 0% 基线复用缓存：首个 mask_seed 的 0% 结果行（数据不随 seed 变化）
+    baseline_cache: dict[tuple[str, str, str], dict[str, Any]] = {}
+    first_seed = mask_seeds[0]
+
     for mask_seed in mask_seeds:
-        model_seed = derive_model_seed(mask_seed)
         for pattern in patterns:
             for rate in rates:
                 # ---- 掩码：每个 (seed, pattern, rate) 生成一次并共享 ----
@@ -237,6 +244,35 @@ def run_experiment(
                     train_stats["n_masked_actual"], train_stats["actual_added_rate"],
                     test_stats["n_masked_actual"], test_stats["actual_added_rate"],
                 )
+
+                # ---- 0% 基线复用（执行指南 §3.4）：数据与首个种子完全一致，直接复用 ----
+                if float(rate) == 0.0 and mask_seed != first_seed:
+                    n_reused = 0
+                    for imputer_name in imputer_names:
+                        for model_name in model_names:
+                            key = (pattern, imputer_name, model_name)
+                            src_row = baseline_cache.get(key)
+                            if src_row is None:
+                                raise RuntimeError(
+                                    f"0% 基线缓存缺失: {key}；首个 mask_seed 必须先完整运行。"
+                                )
+                            row = dict(src_row)
+                            row.update(
+                                _run_id(phase, pattern, rate, mask_seed, imputer_name, model_name)
+                            )
+                            row["mask_seed"] = mask_seed
+                            row["timestamp"] = local_timestamp()
+                            row["is_reused_baseline"] = True
+                            row = _conform(row)
+                            results.append(row)
+                            _append_row(csv_path, row)
+                            done += 1
+                            n_reused += 1
+                    logger.info(
+                        "0%% 基线复用 seed=%d pattern=%s: %d 行复用首个种子结果（is_reused_baseline=True，不计独立重复）",
+                        mask_seed, pattern, n_reused,
+                    )
+                    continue
 
                 # ---- 插补：每个 imputer 对所有模型共享同一份插补后的矩阵 ----
                 for imputer_name in imputer_names:
@@ -338,6 +374,8 @@ def run_experiment(
                                    "python_version": base.get("python_version", ""),
                                    "scikit_learn_version": base.get("scikit_learn_version", "")}
                             row = _conform(row)
+                            if float(rate) == 0.0 and mask_seed == first_seed:
+                                baseline_cache[(pattern, imputer_name, model_name)] = dict(row)
                             results.append(row)
                             _append_row(csv_path, row)
                             done += 1
@@ -417,6 +455,8 @@ def run_experiment(
                             row = _conform(row)
                             status_word = "failed"
 
+                        if float(rate) == 0.0 and mask_seed == first_seed:
+                            baseline_cache[(pattern, imputer_name, model_name)] = dict(row)
                         results.append(row)
                         _append_row(csv_path, row)
                         done += 1
@@ -540,6 +580,21 @@ def build_summary_tables(
         drop_thr = float(config["metrics"]["degradation_drop"])
         rebound = float(config["metrics"]["rebound_tolerance"])
         boundary_rows = []
+        # 主实验（>=2 个 mask_seed）按 Word 方案 Table 13 追加"同方向下降比例 >= 0.8"校验；
+        # 扩展实验 3 个种子无法满足 4/5，方向校验仅用于主实验（Word 方案原文口径）。
+        repeat_aucs = None
+        if phase == "main":
+            piv = sub.pivot_table(
+                index="target_simulated_missing_rate",
+                columns="mask_seed",
+                values="roc_auc",
+                aggfunc="mean",
+            )
+            piv = piv.dropna(axis=1)  # 剔除含失败组合的种子，保证每条重复曲线完整
+            if piv.shape[1] >= 2:
+                repeat_aucs = {
+                    float(r): [float(v) for v in piv.loc[r].tolist()] for r in piv.index
+                }
         for keys, g in sub.groupby(["missing_pattern", "imputer", "model"], dropna=False):
             curve = (
                 g.groupby("target_simulated_missing_rate")["roc_auc"]
@@ -548,11 +603,17 @@ def build_summary_tables(
                 .rename(columns={"roc_auc": "roc_auc_mean"})
             )
             det = metrics_mod.detect_degradation_boundary(
-                curve, drop_threshold=drop_thr, rebound_tolerance=rebound
+                curve, drop_threshold=drop_thr, rebound_tolerance=rebound,
+                repeat_aucs=repeat_aucs,
             )
             cliff_str = "; ".join(
                 f"[{c['rate_from']:.1f}->{c['rate_to']:.1f}] drop={c['drop']:.4f} "
                 f"rebound={'NA' if c['next_rebound'] is None else format(c['next_rebound'], '.4f')}"
+                + (
+                    f" dir={c['direction_count']}/{c['n_repeats']}"
+                    if c.get("direction_count") is not None
+                    else ""
+                )
                 for c in det["cliff_candidates"]
             )
             boundary_rows.append(

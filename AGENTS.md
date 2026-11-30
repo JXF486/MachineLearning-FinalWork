@@ -1,6 +1,6 @@
 # AGENTS.md — B1-Framingham 项目 Agent 规则
 
-本文件是 AI 编程 Agent 在本仓库内工作的项目规则，与《B1_AI_Agent_第一阶段_项目骨架与数据验证指南.md》配套；两者冲突时以该指南为准。
+本文件是 AI 编程 Agent 在本仓库内工作的项目规则，与《B1_AI_Agent_项目执行指南.md》和《B1_机器学习结课项目实施方案.docx》配套；冲突时以两者为准。2026-11-30 起旧阶段指南已移除，实验口径按 Word 方案统一（decision_log #14）。
 
 ## 角色定位
 
@@ -16,7 +16,7 @@
 4. **参数冻结**：模型/插补/缺失率/种子/阈值以 `config/experiment.yaml` 与 `docs/experiment_protocol.md` 为准；核心参数不得硬编码在业务代码中。
 5. **掩码共享**：同一 (split, mask_seed, rate, pattern) 的掩码被全部插补方法与模型共用。
 6. **不造假**：所有结果由当前代码真实运行生成；失败记录 `status=failed` 与原因；不删不利结果、不改随机种子凑好看。
-7. **不越界**：本阶段（Pilot）不启动正式 5 种子/3 种子 720 组实验；不提前写 20–25 页报告与 PPT。
+7. **不越界**：本阶段（Pilot）不启动正式 5 种子/3 种子 666 组实验；不提前写 20–25 页报告与 PPT。
 8. **原始数据只读**：`data/raw/framingham.csv` 不修改；派生结果只写 `outputs/`。
 
 ## 常用命令
@@ -26,7 +26,7 @@ python scripts/download_data.py        # 下载并记录数据来源
 python scripts/inspect_dataset.py      # 数据审计（JSON/MD/图/字段字典）
 pytest -q                              # 单元测试
 python scripts/run_smoke_test.py       # 端到端最小验证
-python scripts/run_pilot.py --config config/experiment.yaml --seed 42   # 单种子 Pilot 180 组
+python scripts/run_pilot.py --config config/experiment.yaml --seed 42   # 单种子 Pilot 162 组
 ```
 
 ## 交付纪律

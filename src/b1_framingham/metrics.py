@@ -78,15 +78,21 @@ def detect_degradation_boundary(
     rebound_tolerance: float = 0.02,
     rate_col: str = "target_simulated_missing_rate",
     auc_col: str = "roc_auc_mean",
+    repeat_aucs: dict[float, list[float]] | None = None,
+    min_direction_ratio: float = 0.8,
 ) -> dict[str, Any]:
     """检测某“模型+插补(+模式)”组合的退化起点与候选断崖区间。
 
     curve_df: 至少包含 rate_col 与 auc_col 两列（AUC 随缺失率的均值曲线）。
+    repeat_aucs: 可选；{缺失率: [各 mask_seed 的 AUC, ...]}。提供且重复数 >= 2 时，
+      候选断崖须同时满足“同方向下降的重复比例 >= min_direction_ratio”
+      （Word 方案 Table 13：主实验 5 次重复中 >= 4 次同方向下降，即 0.8）。
     返回:
       baseline_auc: 缺失率 0 的 AUC（若无 0 点，用最小缺失率并在备注说明）
       degradation_start_rate: 首次 D(r) >= drop_threshold 的缺失率（无则 None）
       cliff_candidates: [{rate_from, rate_to, auc_from, auc_to, drop,
-                          next_rebound, has_next_gradient}]
+                          next_rebound, has_next_gradient, direction_count,
+                          n_repeats}]
       note: 判据说明（0.05/0.02 为项目预先设定的操作性阈值，非通用标准）
     """
     df = curve_df.sort_values(rate_col).reset_index(drop=True)
@@ -98,6 +104,28 @@ def detect_degradation_boundary(
         f"{rebound_tolerance} 记为候选断崖区间；退化起点为 D(r)>= {drop_threshold} "
         "的首个缺失率。阈值是本项目预先设定的操作性判据，不是通用标准。"
     )
+    if repeat_aucs is not None:
+        n_rep = min((len(v) for v in repeat_aucs.values()), default=0)
+        if n_rep >= 2:
+            need = int(np.ceil(min_direction_ratio * n_rep))
+            note += f" 另按 Word 方案 Table 13 要求：{n_rep} 次重复中同方向下降 >= {need} 次。"
+        else:
+            note += " 重复数不足 2，方向一致性校验未启用（单种子结果只作候选）。"
+
+    def _direction_ok(rate_from: float, rate_to: float) -> tuple[bool, int | None, int | None]:
+        """方向一致性校验；未提供重复数据时返回 (True, None, None)。"""
+        if repeat_aucs is None:
+            return True, None, None
+        cur = repeat_aucs.get(float(rate_from))
+        nxt = repeat_aucs.get(float(rate_to))
+        if not cur or not nxt:
+            return True, None, None
+        n_repeats = min(len(cur), len(nxt))
+        if n_repeats < 2:
+            return True, None, None
+        need = int(np.ceil(min_direction_ratio * n_repeats))
+        direction_count = sum(1 for a, b in zip(cur[:n_repeats], nxt[:n_repeats]) if b < a)
+        return direction_count >= need, direction_count, n_repeats
 
     if len(df) == 0 or np.all(np.isnan(aucs)):
         return {
@@ -144,17 +172,23 @@ def detect_degradation_boundary(
                 rebound, has_next = None, False
                 is_candidate = True  # 下降发生在最后一个梯度，无后续梯度可验证
             if is_candidate:
-                cliffs.append(
-                    {
-                        "rate_from": float(rates[i]),
-                        "rate_to": float(rates[i + 1]),
-                        "auc_from": float(a_from),
-                        "auc_to": float(a_to),
-                        "drop": drop,
-                        "next_rebound": rebound,
-                        "has_next_gradient": has_next,
-                    }
+                dir_ok, direction_count, n_repeats = _direction_ok(
+                    float(rates[i]), float(rates[i + 1])
                 )
+                if dir_ok:
+                    cliffs.append(
+                        {
+                            "rate_from": float(rates[i]),
+                            "rate_to": float(rates[i + 1]),
+                            "auc_from": float(a_from),
+                            "auc_to": float(a_to),
+                            "drop": drop,
+                            "next_rebound": rebound,
+                            "has_next_gradient": has_next,
+                            "direction_count": direction_count,
+                            "n_repeats": n_repeats,
+                        }
+                    )
 
     return {
         "baseline_auc": baseline,

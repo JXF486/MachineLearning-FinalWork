@@ -1,6 +1,9 @@
 # B1 实验协议（冻结版）
 
-> 本文件固化第一阶段指南中已敲定的实验设计。代码实现与文档如与之冲突，以本协议为准；
+> 本文件固化实验设计，权威依据为《B1_机器学习结课项目实施方案.docx》（Word 方案）与
+> 《B1_AI_Agent_项目执行指南》。2026-11-30 项目负责人拍板：此前跟随旧阶段指南的 5 处口径
+> （split 种子 / 扩展缺失率档数 / 扩展掩码种子 / model_seed 派生 / 断崖方向校验）全部统一到
+> Word 方案，详见 `docs/decision_log.md` #14。代码实现与文档如与之冲突，以本协议为准；
 > 任何调整先记入 `docs/decision_log.md` 并经项目负责人确认。
 
 ## 1. 研究定义
@@ -15,7 +18,7 @@
 ## 2. 数据与划分
 
 - 数据：Framingham 教学 CSV（约 4,240 行版本），来源与 SHA-256 见 `data/raw/SOURCE.md`。
-- 划分：一次固定分层 80:20；`train_test_split(test_size=0.2, stratify=y, random_state=2026)`。
+- 划分：一次固定分层 80:20；`train_test_split(test_size=0.2, stratify=y, random_state=42)`（split_seed=42，Word 方案 §5.1）。
 - **先划分，后造缺失**；训练/测试集分别生成掩码；掩码生成不读取标签。
 - 同一 (mask_seed, rate, pattern) 的训练/测试掩码被 3 种插补 × 3 种模型全部共用。
 
@@ -39,7 +42,7 @@
 
 - 模式对照：`mcar_all_features` vs `concentrated_key_features`（仅在 8 个关键连续特征中抽取：
   age, cigsPerDay, totChol, sysBP, diaBP, BMI, heartRate, glucose）。
-- 缺失率：`[0.1, 0.2, 0.3, 0.4, 0.5]`；两种模式使用**相同新增缺失单元总数预算**
+- 缺失率：`[0.1, 0.2, 0.3, 0.4]`（4 档，Word 方案 §3.4）；两种模式使用**相同新增缺失单元总数预算**
   （分母 = 全部 15 特征可观测单元）。预算超过 8 列候选时程序报错，不自动缩减。
 - 额外记录 8 列内部实际遮蔽比例 `key_features_internal`。
 - 扩展实验只用于研究“缺失位置”的影响，不与主实验混为一条曲线。
@@ -48,14 +51,15 @@
 
 | 用途 | Pilot | 正式 |
 |---|---|---|
-| 数据划分 | 2026（固定一次） | 2026 |
+| 数据划分 | 42（固定一次，Word 方案 §5.1） | 42 |
 | 主实验掩码 | [42] | [42, 43, 44, 45, 46] |
-| 扩展实验掩码 | [42] | [42, 43, 44] |
-| 模型随机状态 | 从 mask_seed 派生：`(mask_seed × 1_000_003 + 2026) mod (2^31 − 1)`，写入结果文件 | 同左 |
+| 扩展实验掩码 | [42] | [52, 53, 54]（Word 方案 §5.1） |
+| 模型随机状态 | **固定 model_seed=2026**（Word 方案 §5.1），写入结果文件 | 同左 |
 
-组合数：主实验正式 10×3×3×5=450；扩展正式 5×2×3×3=270；合计 720。
-Pilot（本阶段）：42 单种子 → 主 90 + 扩展 90 = 180。0% 基线在正式多种子运行时不会因
-mask_seed 改变数据，正式结果表用 `is_reused_baseline` 标记复用，不得当作独立重复。
+组合数：主实验正式 10×3×3×5=450；扩展正式 4×2×3×3=216；合计 666。
+Pilot（本阶段）：42 单种子 → 主 90 + 扩展 72 = 162。
+0% 基线：数据不随 mask_seed 变化，仅首个 mask_seed 实际训练，其余种子复用结果并以
+`is_reused_baseline=True` 标记（执行指南 §3.4），不得当作独立重复。
 
 ## 5. 插补方法（差异只在 8 个连续特征）
 
@@ -63,7 +67,7 @@ mask_seed 改变数据，正式结果表用 `is_reused_baseline` 标记复用，
 |---|---|---|
 | `median_mode` | SimpleImputer(median) → 标准化 | 众数插补 |
 | `knn` | NaN感知标准化(仅训练集统计) → KNNImputer(k=5, weights=distance) | 众数插补 |
-| `iterative` | NaN感知标准化(仅训练集统计) → IterativeImputer(BayesianRidge, initial_strategy=median, max_iter=10, sample_posterior=False, random_state=派生种子) | 众数插补 |
+| `iterative` | NaN感知标准化(仅训练集统计) → IterativeImputer(BayesianRidge, initial_strategy=median, max_iter=10, sample_posterior=False, random_state=model_seed=2026) | 众数插补 |
 
 - 类别变量：7 列统一众数插补；`education` 再 One-Hot（handle_unknown=ignore）；6 个二元列保持 0/1。
 - 所有预处理器只在训练集 `fit`；`keep_empty_features=True` 防止极端全遮蔽列导致维度漂移。
@@ -86,7 +90,8 @@ mask_seed 改变数据，正式结果表用 `is_reused_baseline` 标记复用，
   附加 `average_precision`。
 - 测试标签单类时 AUC 记 NaN 并记录原因；Accuracy 因正类约 15% 不作唯一指标。
 - **退化起点**：首次 `D(r) = AUC(0) − AUC(r) ≥ 0.05` 的缺失率。
-- **候选断崖区间**：相邻缺失率 AUC 下降 ≥0.05 且下一梯度反弹 ≤0.02；0.05/0.02 是本项目
+- **候选断崖区间**：相邻缺失率 AUC 下降 ≥0.05 且下一梯度反弹 ≤0.02，且（主实验正式运行时）
+  **≥4/5 次重复呈现同方向下降**（Word 方案 Table 13）；0.05/0.02 是本项目
   预设的操作性判据，不是通用标准；无满足者如实报告“未观察到明确断崖”。
 
 ## 8. 插补误差口径
@@ -98,7 +103,7 @@ mask_seed 改变数据，正式结果表用 `is_reused_baseline` 标记复用，
 
 ## 9. 结果文件
 
-- `outputs/tables/main_pilot_results.csv`（90 行）与 `extension_pilot_results.csv`（90 行）；
+- `outputs/tables/main_pilot_results.csv`（90 行）与 `extension_pilot_results.csv`（72 行）；
   字段见 `src/b1_framingham/experiment.py::MAIN_RESULT_COLUMNS`。
 - 汇总表：`main_summary_by_rate.csv`、`main_degradation_boundaries.csv`、
   `extension_summary_by_pattern.csv`、`extension_degradation_boundaries.csv`、
@@ -110,6 +115,6 @@ mask_seed 改变数据，正式结果表用 `is_reused_baseline` 标记复用，
 
 ## 10. 验收（本阶段）
 
-Pilot 180 组全部有明确状态；全部单元测试通过；审计报告与来源记录完整；5 类规定图表生成；
+Pilot 162 组全部有明确状态；全部单元测试通过；审计报告与来源记录完整；5 类规定图表生成；
 `docs/pilot_validation_report.md` 回答指南第 14 节 12 个问题。完成后停止，等待项目负责人
-决定是否启动正式 720 组实验。
+决定是否启动正式 666 组实验。

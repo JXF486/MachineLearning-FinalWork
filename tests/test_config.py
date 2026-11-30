@@ -20,15 +20,17 @@ def base_cfg():
 
 def test_load_project_config(base_cfg):
     assert base_cfg["project"]["target_column"] == "TenYearCHD"
-    assert base_cfg["split"]["random_state"] == 2026
+    # 2026-11-30 口径统一：全部按 Word 方案冻结（decision_log #14）
+    assert base_cfg["split"]["random_state"] == 42
     assert len(base_cfg["features"]["continuous"]) == 8
     assert len(base_cfg["features"]["categorical"]) == 7
     assert len(base_cfg["features"]["key_clinical"]) == 8
     assert base_cfg["experiment"]["main_missing_rates"] == [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
-    assert base_cfg["experiment"]["extension_missing_rates"] == [0.1, 0.2, 0.3, 0.4, 0.5]
+    assert base_cfg["experiment"]["extension_missing_rates"] == [0.1, 0.2, 0.3, 0.4]
     assert base_cfg["experiment"]["pilot_mask_seeds"] == [42]
     assert base_cfg["experiment"]["main_mask_seeds"] == [42, 43, 44, 45, 46]
-    assert base_cfg["experiment"]["extension_mask_seeds"] == [42, 43, 44]
+    assert base_cfg["experiment"]["extension_mask_seeds"] == [52, 53, 54]
+    assert base_cfg["models"]["model_seed"] == 2026
 
 
 def test_rate_out_of_range_rejected(base_cfg):

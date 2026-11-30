@@ -35,7 +35,7 @@ from b1_framingham.models import build_model  # noqa: E402
 from b1_framingham.preprocessing import build_preprocessor, get_numeric_scaler  # noqa: E402
 from b1_framingham.imputers import compute_imputation_errors  # noqa: E402
 from b1_framingham.split import make_train_test_split  # noqa: E402
-from b1_framingham.utils import derive_model_seed, get_versions, local_timestamp  # noqa: E402
+from b1_framingham.utils import MODEL_SEED_FIXED, get_versions, local_timestamp  # noqa: E402
 
 CHECKS: list[tuple[str, bool, str]] = []
 
@@ -93,7 +93,7 @@ def main() -> int:
           len(set(X_train.index) & set(X_test.index)) == 0)
 
     # 3) 生成缺失掩码并应用（标签不传入掩码模块）
-    model_seed = derive_model_seed(args.seed)
+    model_seed = MODEL_SEED_FIXED  # Word 方案 §5.1：model_seed 固定 2026，不随 mask_seed 变化
     train_mask, train_stats = miss_mod.make_missing_mask(
         X_train, args.rate, "mcar_all_features", args.seed, key_cols=key_cols
     )

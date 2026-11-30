@@ -138,6 +138,8 @@ def validate_config(cfg: dict[str, Any]) -> None:
     for name in VALID_MODELS:
         if name not in models:
             raise ValueError(f"models 缺少 {name} 的参数配置。")
+    if not isinstance(models.get("model_seed"), int):
+        raise ValueError("models.model_seed 必须为整数（Word 方案冻结 model_seed=2026）。")
 
     # ---- 指标 ----
     metrics = cfg["metrics"]

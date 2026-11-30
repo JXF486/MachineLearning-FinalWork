@@ -1,6 +1,6 @@
 B1-Framingham 运行环境记录
 ========================================
-生成时间: 2026-11-06 00:17:59
+生成时间: 2026-11-30 17:39:54
 Python: 3.12.10
 Platform: Windows-11-10.0.26100-SP0
 numpy: 2.5.4
@@ -12,8 +12,7 @@ b1-framingham: 0.1.0
 数据 SHA-256: 63618ce2dcbef80363ca7fbe4fba3214b5d5976d7fbd96e53b783e5b32a83e06
 
 pip freeze:
-# Editable install with no version control (b1-framingham==0.1.0)
--e d:\study\机器学习\finalwork\b1-framingham
+-e git+ssh://git@github.com/JXF486/MachineLearning-FinalWork.git@916d0d0a31378737baeb460bda6dd59ece51d58c#egg=b1_framingham
 cloudpickle==3.1.2
 colorama==0.4.6
 contourpy==1.4.0

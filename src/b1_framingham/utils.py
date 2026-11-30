@@ -12,15 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-# 模型随机状态由 mask_seed 确定性派生，公式固定并写入实验协议文档。
-MODEL_SEED_OFFSET = 2026
-MODEL_SEED_MULTIPLIER = 1_000_003
-MODEL_SEED_MODULUS = 2**31 - 1
-
-
-def derive_model_seed(mask_seed: int) -> int:
-    """从 mask_seed 确定性派生模型随机状态（可复现且写入结果文件）。"""
-    return (mask_seed * MODEL_SEED_MULTIPLIER + MODEL_SEED_OFFSET) % MODEL_SEED_MODULUS
+# 模型随机状态：Word 方案 §5.1 冻结为固定值 model_seed=2026（2026-11-30 口径统一，
+# 见 docs/decision_log.md #14；原"从 mask_seed 派生"方案已移除）。
+MODEL_SEED_FIXED = 2026
 
 
 def ensure_dir(path: str | Path) -> Path:

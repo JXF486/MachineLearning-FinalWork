@@ -9,7 +9,7 @@ paths:
 split:
   test_size: 0.2
   stratify: true
-  random_state: 2026
+  random_state: 42
 
 features:
   continuous:
@@ -41,10 +41,10 @@ features:
 
 experiment:
   main_missing_rates: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
-  extension_missing_rates: [0.1, 0.2, 0.3, 0.4, 0.5]
+  extension_missing_rates: [0.1, 0.2, 0.3, 0.4]
   pilot_mask_seeds: [42]
   main_mask_seeds: [42, 43, 44, 45, 46]
-  extension_mask_seeds: [42, 43, 44]
+  extension_mask_seeds: [52, 53, 54]
   main_pattern: mcar_all_features
   extension_patterns:
     - mcar_all_features
@@ -63,6 +63,7 @@ imputers:
     max_iter: 10
 
 models:
+  model_seed: 2026
   logistic_regression:
     max_iter: 2000
     solver: lbfgs

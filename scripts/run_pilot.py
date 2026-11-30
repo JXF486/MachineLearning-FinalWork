@@ -29,7 +29,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 import pandas as pd  # noqa: E402
 
 from b1_framingham import plotting  # noqa: E402
-from b1_framingham.config import load_config, project_root  # noqa: E402
+from b1_framingham.config import VALID_IMPUTERS, VALID_MODELS, load_config, project_root  # noqa: E402
 from b1_framingham.experiment import (
     build_summary_tables,
     run_extension_experiment,
@@ -147,6 +147,18 @@ def main() -> int:
     # ---- 运行摘要 JSON ----
     n_success = int((results_df["status"] == "success").sum()) if not results_df.empty else 0
     n_failed = int((results_df["status"] == "failed").sum()) if not results_df.empty else 0
+    # 计划组合数按当前配置动态计算（主实验含 0% 基线；0% 仅首个种子实际训练）
+    n_cell = len(VALID_IMPUTERS) * len(VALID_MODELS)
+    n_pilot_seeds = len(cfg["experiment"]["pilot_mask_seeds"])
+    expected_main = len(cfg["experiment"]["main_missing_rates"]) * n_cell * n_pilot_seeds
+    expected_ext = (
+        len(cfg["experiment"]["extension_missing_rates"])
+        * len(cfg["experiment"]["extension_patterns"])
+        * n_cell
+        * n_pilot_seeds
+    )
+    expected = {"both": expected_main + expected_ext, "main": expected_main,
+                "extension": expected_ext}[args.phase]
     run_summary = {
         "timestamp": local_timestamp(),
         "mask_seed": args.seed,
@@ -155,7 +167,7 @@ def main() -> int:
         "total_combinations": int(len(results_df)),
         "success": n_success,
         "failed": n_failed,
-        "expected": 180 if args.phase == "both" else 90,
+        "expected": expected,
         "split_summary": run_infos.get("main", run_infos.get("extension", {})).get("split_summary"),
         "results_csv": {
             "main": run_infos.get("main", {}).get("csv_path"),

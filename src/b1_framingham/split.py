@@ -1,7 +1,7 @@
 """固定的分层训练/测试划分。
 
-实验设计冻结：test_size=0.2, stratify=y, random_state=2026（见 docs/experiment_protocol.md）。
-划分必须先于任何缺失模拟/插补/标准化，防止数据泄漏。
+实验设计冻结（Word 方案 §5.1 / 执行指南 §2.5）：test_size=0.2, stratify=y,
+split_seed=42。划分必须先于任何缺失模拟/插补/标准化，防止数据泄漏。
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ def make_train_test_split(
     X: pd.DataFrame,
     y: pd.Series,
     test_size: float = 0.2,
-    random_state: int = 2026,
+    random_state: int = 42,
 ) -> dict[str, Any]:
     """分层 80:20 划分，保留原始行索引（不做 reset，保证掩码与原值副本可对齐）。"""
     X_train, X_test, y_train, y_test = train_test_split(

@@ -52,7 +52,7 @@ pytest -q
 # 4. 端到端最小验证（小子集 × 30% 缺失 × median_mode × 逻辑回归）
 python scripts/run_smoke_test.py
 
-# 5. 单种子完整 Pilot：主实验 90 组 + 扩展实验 90 组 = 180 组
+# 5. 单种子完整 Pilot：主实验 90 组 + 扩展实验 72 组 = 162 组
 python scripts/run_pilot.py --config config/experiment.yaml --seed 42
 ```
 
@@ -87,24 +87,24 @@ B1-Framingham/
 
 ## 4. 实验设计要点（详见 docs/experiment_protocol.md）
 
-- **划分**：一次固定分层 80:20（`random_state=2026`）；先划分后造缺失；预处理器只在训练集 fit。
+- **划分**：一次固定分层 80:20（`split_seed=42`，model_seed 固定 2026，Word 方案 §5.1）；先划分后造缺失；预处理器只在训练集 fit。
 - **缺失率口径**：`r_sim = 新增遮蔽单元 / 原本可观测单元`，按 `round(rate × 可观测单元数)` 精确遮蔽；
   0% 表示不额外制造缺失（自然缺失仍在），结果同时记录目标率与实际新增率。
 - **掩码共享**：同一 (mask_seed, rate, pattern) 的掩码被全部插补/模型组合共用；
   同种子下不同缺失率的掩码嵌套（便于配对比较）。
-- **主实验**：10 个缺失率 × 3 插补 × 3 模型；**扩展实验**：5 个缺失率 × 2 模式 × 3 插补 × 3 模型
-  （两种模式新增缺失单元总数预算严格相同）。
+- **主实验**：10 个缺失率 × 3 插补 × 3 模型 × 5 mask_seed（0% 基线复用）；**扩展实验**：4 个缺失率 × 2 模式 × 3 插补 × 3 模型 × 3 mask_seed
+  （两种模式新增缺失单元总数预算严格相同；正式合计 450+216=666 组）。
 - **指标**：ROC-AUC 主指标（正类概率）；Accuracy/Balanced Accuracy/Precision/Recall/F1
   统一 0.5 阈值；Average Precision 附加。
-- **断崖判据**（操作性约定）：相邻缺失率 AUC 下降 ≥0.05 且下一梯度反弹 ≤0.02；
-  退化起点为首次 D(r) ≥ 0.05。无满足者如实报告"未观察到明确断崖"。
+- **断崖判据**（操作性约定）：相邻缺失率 AUC 下降 ≥0.05 且下一梯度反弹 ≤0.02，主实验正式
+  运行另需 ≥4/5 重复同方向下降；退化起点为首次 D(r) ≥ 0.05。无满足者如实报告"未观察到明确断崖"。
 
 ## 5. 输出说明
 
 | 文件 | 内容 |
 |---|---|
 | `outputs/tables/main_pilot_results.csv` | 主实验 90 组逐组结果（状态、指标、掩码统计、耗时） |
-| `outputs/tables/extension_pilot_results.csv` | 扩展实验 90 组逐组结果 |
+| `outputs/tables/extension_pilot_results.csv` | 扩展实验 72 组逐组结果 |
 | `outputs/tables/main_summary_by_rate.csv` | 按模型×插补×缺失率的均值/标准差 |
 | `outputs/tables/main_degradation_boundaries.csv` | 退化起点与候选断崖区间 |
 | `outputs/tables/extension_summary_by_pattern.csv` | 两种缺失模式对照汇总 |
@@ -120,9 +120,10 @@ B1-Framingham/
 
 ## 6. 阶段边界（重要）
 
-本仓库当前完成的是**第一阶段：工程骨架 + 数据审计 + 实现代码 + 单种子 Pilot（180 组）**。
-正式多种子实验（主实验 5 种子 450 组 + 扩展实验 3 种子 270 组）须在项目负责人检查
-Pilot 结果并明确同意后才会运行；正式结果与 Pilot 分文件保存，不混合汇总。
+本仓库当前完成的是**第一阶段：工程骨架 + 数据审计 + 实现代码 + 单种子 Pilot（162 组，
+2026-11-30 口径统一后重跑）**。正式多种子实验（主实验 5 种子 450 组 + 扩展实验 3 种子
+216 组，合计 666 组）须在项目负责人检查 Pilot 结果并明确同意后才会运行；正式结果与
+Pilot 分文件保存，不混合汇总。
 
 ## 7. 数据来源与声明
 
