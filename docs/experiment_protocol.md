@@ -118,3 +118,7 @@ Pilot（本阶段）：42 单种子 → 主 90 + 扩展 72 = 162。
 Pilot 162 组全部有明确状态；全部单元测试通过；审计报告与来源记录完整；5 类规定图表生成；
 `docs/pilot_validation_report.md` 回答指南第 14 节 12 个问题。完成后停止，等待项目负责人
 决定是否启动正式 666 组实验。
+
+正式实验入口（2026-11-30 加入）：`python scripts/run_pilot.py --formal`；正式结果写入
+`{main,extension}_results.csv`，汇总表/图表/摘要带 `_formal` 后缀，与 Pilot 产物完全隔离；
+0% 基线复用自动生效（首个种子实际训练，其余种子复用并标记 `is_reused_baseline=True`）。

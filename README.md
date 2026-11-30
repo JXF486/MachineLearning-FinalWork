@@ -54,6 +54,10 @@ python scripts/run_smoke_test.py
 
 # 5. 单种子完整 Pilot：主实验 90 组 + 扩展实验 72 组 = 162 组
 python scripts/run_pilot.py --config config/experiment.yaml --seed 42
+
+# 6. 正式多种子实验（须项目负责人授权）：主 5 种子 450 组 + 扩展 3 种子 216 组 = 666 组
+#    产物带 _formal 后缀（*_results.csv、*_formal.csv/png、formal_run_summary.json），与 Pilot 隔离
+python scripts/run_pilot.py --config config/experiment.yaml --formal
 ```
 
 每个命令都可在干净环境中独立运行，不依赖 Notebook 中先前执行过的变量。

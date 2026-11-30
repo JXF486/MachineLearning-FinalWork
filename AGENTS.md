@@ -27,6 +27,7 @@ python scripts/inspect_dataset.py      # 数据审计（JSON/MD/图/字段字典
 pytest -q                              # 单元测试
 python scripts/run_smoke_test.py       # 端到端最小验证
 python scripts/run_pilot.py --config config/experiment.yaml --seed 42   # 单种子 Pilot 162 组
+python scripts/run_pilot.py --config config/experiment.yaml --formal    # 正式 666 组（须负责人授权；产物带 _formal 后缀）
 ```
 
 ## 交付纪律

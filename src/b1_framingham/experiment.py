@@ -532,11 +532,20 @@ def _std0(s: pd.Series) -> float:
     return float(np.nanstd(s.to_numpy(dtype=float), ddof=0))
 
 
+def _suffixed(name: str, suffix: str) -> str:
+    """给文件名主干插入后缀（正式实验产物与 Pilot 隔离，不互相覆盖）。"""
+    if not suffix:
+        return name
+    stem, _, ext = name.rpartition(".")
+    return f"{stem}{suffix}.{ext}"
+
+
 def build_summary_tables(
     results_df: pd.DataFrame,
     imputation_error_records: list[dict[str, Any]],
     config: dict,
     phases: tuple[str, ...] = ("main", "extension"),
+    name_suffix: str = "",
 ) -> dict[str, str]:
     """从原始结果构建规定的 4 类汇总表（全部由真实结果计算，不手填）。"""
     root = project_root(config)
@@ -550,7 +559,7 @@ def build_summary_tables(
         sub = results_df[(results_df["experiment_type"] == phase) & (results_df["status"] == "success")]
         if sub.empty:
             continue
-        names = _SUMMARY_FILENAMES[phase]
+        names = {k: _suffixed(v, name_suffix) for k, v in _SUMMARY_FILENAMES[phase].items()}
 
         # ---- 按缺失率/模式汇总均值±标准差 ----
         rows = []
@@ -641,7 +650,7 @@ def build_summary_tables(
         err_df = pd.DataFrame(imputation_error_records).sort_values(
             ["missing_pattern", "imputer", "target_simulated_missing_rate", "feature"]
         )
-        err_path = tables_dir / "imputation_error_summary.csv"
+        err_path = tables_dir / _suffixed("imputation_error_summary.csv", name_suffix)
         err_df.to_csv(err_path, index=False, encoding="utf-8")
         out_paths["imputation_error_summary.csv"] = str(err_path)
 

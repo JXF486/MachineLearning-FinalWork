@@ -1,9 +1,14 @@
-"""单种子完整 Pilot 入口：主实验 90 组 + 扩展实验 90 组 = 180 组。
+"""单种子完整 Pilot 入口（默认）与正式多种子实验入口（--formal）。
 
 用法:
+    # Pilot（默认）：mask_seed=42 单种子，主 90 组 + 扩展 72 组 = 162 组
     python scripts/run_pilot.py --config config/experiment.yaml --seed 42 [--phase both]
 
-产出:
+    # 正式实验：主 5 种子 450 组 + 扩展 3 种子 216 组 = 666 组（0% 基线按协议复用）
+    # 正式结果/汇总/图表/摘要均带 _formal 后缀，与 Pilot 产物完全隔离
+    python scripts/run_pilot.py --config config/experiment.yaml --formal [--phase both]
+
+产出（Pilot）:
 - outputs/tables/main_pilot_results.csv、extension_pilot_results.csv
 - outputs/tables/{main_summary_by_rate, main_degradation_boundaries,
   extension_summary_by_pattern, extension_degradation_boundaries,
@@ -11,8 +16,9 @@
 - outputs/figures/03–07 规定图表
 - outputs/reports/environment.txt、pilot_run_summary.json
 - outputs/logs/*.log
+正式模式（--formal）: 上述文件名改为 *_results.csv 与 *_formal.csv/png/json。
 
-注意：本脚本只运行 Pilot；正式多种子实验须由项目负责人检查 Pilot 后明确授权。
+注意：--formal 须由项目负责人检查 Pilot 后明确授权执行。
 """
 
 from __future__ import annotations
@@ -71,10 +77,15 @@ def write_environment_report(root: Path, cfg: dict) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="单种子完整 Pilot（180 组）")
+    parser = argparse.ArgumentParser(description="Pilot（默认单种子 162 组）/ 正式实验（--formal，666 组）")
     parser.add_argument("--config", default=None)
     parser.add_argument("--seed", type=int, default=42, help="Pilot 缺失掩码种子（默认 42）")
     parser.add_argument("--phase", choices=["both", "main", "extension"], default="both")
+    parser.add_argument(
+        "--formal", action="store_true",
+        help="运行正式多种子实验（主 [42-46] 450 组 + 扩展 [52-54] 216 组）；"
+             "结果带 _formal 后缀与 Pilot 隔离。须项目负责人授权。",
+    )
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -82,11 +93,17 @@ def main() -> int:
     for d in ("outputs/tables", "outputs/figures", "outputs/reports", "outputs/logs"):
         (root / d).mkdir(parents=True, exist_ok=True)
 
-    print(f"[pilot] 配置: {cfg['_config_path']}")
-    print(f"[pilot] mask_seed={args.seed}, phase={args.phase}")
+    mode = "formal" if args.formal else "pilot"
+    suffix = "_formal" if args.formal else ""
+    print(f"[{mode}] 配置: {cfg['_config_path']}")
+    if args.formal:
+        print(f"[formal] 正式多种子实验: 主种子 {cfg['experiment']['main_mask_seeds']}, "
+              f"扩展种子 {cfg['experiment']['extension_mask_seeds']}, model_seed={cfg['models']['model_seed']}")
+    else:
+        print(f"[{mode}] mask_seed={args.seed}, phase={args.phase}")
 
     env_path = write_environment_report(root, cfg)
-    print(f"[pilot] 环境记录: {env_path}")
+    print(f"[{mode}] 环境记录: {env_path}")
 
     results_frames: list[pd.DataFrame] = []
     error_records: list[dict] = []
@@ -94,76 +111,84 @@ def main() -> int:
     run_infos: dict[str, dict] = {}
 
     if args.phase in ("both", "main"):
-        info = run_main_experiment(cfg, pilot=True, mask_seed=args.seed)
+        info = run_main_experiment(cfg, pilot=not args.formal,
+                                   mask_seed=None if args.formal else args.seed)
         run_infos["main"] = {k: v for k, v in info.items() if k != "results_df"}
         results_frames.append(info["results_df"])
         error_records += info["error_records"]
         err_records += info["imputation_error_records"]
-        print(f"[pilot] 主实验完成: 共 {info['total']} 组, 失败 {info['failed']}, "
+        print(f"[{mode}] 主实验完成: 共 {info['total']} 组, 失败 {info['failed']}, "
               f"用时 {info['elapsed_seconds']:.1f}s -> {info['csv_path']}")
 
     if args.phase in ("both", "extension"):
-        info = run_extension_experiment(cfg, pilot=True, mask_seed=args.seed)
+        info = run_extension_experiment(cfg, pilot=not args.formal,
+                                        mask_seed=None if args.formal else args.seed)
         run_infos["extension"] = {k: v for k, v in info.items() if k != "results_df"}
         results_frames.append(info["results_df"])
         error_records += info["error_records"]
         err_records += info["imputation_error_records"]
-        print(f"[pilot] 扩展实验完成: 共 {info['total']} 组, 失败 {info['failed']}, "
+        print(f"[{mode}] 扩展实验完成: 共 {info['total']} 组, 失败 {info['failed']}, "
               f"用时 {info['elapsed_seconds']:.1f}s -> {info['csv_path']}")
 
     results_df = pd.concat(results_frames, ignore_index=True) if results_frames else pd.DataFrame()
 
-    # ---- 汇总表 ----
-    summary_paths = build_summary_tables(results_df, err_records, cfg, phases=("main", "extension"))
+    # ---- 汇总表（正式模式带 _formal 后缀，与 Pilot 产物隔离） ----
+    summary_paths = build_summary_tables(results_df, err_records, cfg,
+                                         phases=("main", "extension"), name_suffix=suffix)
     for name, p in summary_paths.items():
-        print(f"[pilot] 汇总表: {name} -> {p}")
+        print(f"[{mode}] 汇总表: {name} -> {p}")
 
-    # ---- 图表（5 类规定图） ----
+    # ---- 图表（5 类规定图；正式模式带 _formal 后缀） ----
     figures_dir = root / "outputs" / "figures"
     figure_paths: dict[str, str] = {}
     try:
         figure_paths["03_main_auc_by_model_imputer"] = plotting.plot_metric_curves(
-            results_df, "roc_auc", figures_dir / "03_main_auc_by_model_imputer.png", phase="main"
+            results_df, "roc_auc", figures_dir / f"03_main_auc_by_model_imputer{suffix}.png", phase="main"
         )
         figure_paths["04_main_accuracy_curves"] = plotting.plot_metric_curves(
-            results_df, "accuracy", figures_dir / "04_main_accuracy_curves.png", phase="main"
+            results_df, "accuracy", figures_dir / f"04_main_accuracy_curves{suffix}.png", phase="main"
         )
         figure_paths["05_main_balanced_accuracy_curves"] = plotting.plot_metric_curves(
-            results_df, "balanced_accuracy", figures_dir / "05_main_balanced_accuracy_curves.png", phase="main"
+            results_df, "balanced_accuracy", figures_dir / f"05_main_balanced_accuracy_curves{suffix}.png", phase="main"
         )
         figure_paths["06_extension_auc_pattern_comparison"] = plotting.plot_metric_curves(
-            results_df, "roc_auc", figures_dir / "06_extension_auc_pattern_comparison.png",
+            results_df, "roc_auc", figures_dir / f"06_extension_auc_pattern_comparison{suffix}.png",
             phase="extension", title_extra="same added-missing-cell budget",
         )
         err_df = pd.DataFrame(err_records)
         figure_paths["07_imputation_error_curves"] = plotting.plot_imputation_error_curves(
-            err_df, figures_dir / "07_imputation_error_curves.png"
+            err_df, figures_dir / f"07_imputation_error_curves{suffix}.png"
         )
         for k, v in figure_paths.items():
-            print(f"[pilot] 图表: {k} -> {v}")
+            print(f"[{mode}] 图表: {k} -> {v}")
     except Exception as exc:
-        print(f"[pilot][警告] 图表生成出现问题: {exc}")
+        print(f"[{mode}][警告] 图表生成出现问题: {exc}")
 
     # ---- 运行摘要 JSON ----
     n_success = int((results_df["status"] == "success").sum()) if not results_df.empty else 0
     n_failed = int((results_df["status"] == "failed").sum()) if not results_df.empty else 0
-    # 计划组合数按当前配置动态计算（主实验含 0% 基线；0% 仅首个种子实际训练）
+    # 计划组合数按当前配置动态计算（主实验含 0% 基线；0% 仅首个种子实际训练，其余复用）
     n_cell = len(VALID_IMPUTERS) * len(VALID_MODELS)
-    n_pilot_seeds = len(cfg["experiment"]["pilot_mask_seeds"])
-    expected_main = len(cfg["experiment"]["main_missing_rates"]) * n_cell * n_pilot_seeds
+    if args.formal:
+        n_main_seeds = len(cfg["experiment"]["main_mask_seeds"])
+        n_ext_seeds = len(cfg["experiment"]["extension_mask_seeds"])
+    else:
+        n_main_seeds = n_ext_seeds = len(cfg["experiment"]["pilot_mask_seeds"])
+    expected_main = len(cfg["experiment"]["main_missing_rates"]) * n_cell * n_main_seeds
     expected_ext = (
         len(cfg["experiment"]["extension_missing_rates"])
         * len(cfg["experiment"]["extension_patterns"])
         * n_cell
-        * n_pilot_seeds
+        * n_ext_seeds
     )
     expected = {"both": expected_main + expected_ext, "main": expected_main,
                 "extension": expected_ext}[args.phase]
     run_summary = {
         "timestamp": local_timestamp(),
-        "mask_seed": args.seed,
+        "mask_seed": None if args.formal else args.seed,
         "phase": args.phase,
-        "pilot": True,
+        "mode": mode,
+        "pilot": not args.formal,
         "total_combinations": int(len(results_df)),
         "success": n_success,
         "failed": n_failed,
@@ -183,13 +208,17 @@ def main() -> int:
         "failures": [
             {k: e[k] for k in e if k != "traceback"} for e in error_records
         ],
-        "note": "Pilot 仅验证方案可执行；单种子结果不作为最终科学结论；正式多种子实验需用户授权。",
+        "note": (
+            "正式多种子实验结果（--formal），汇总带 _formal 后缀，与 Pilot 产物隔离。"
+            if args.formal
+            else "Pilot 仅验证方案可执行；单种子结果不作为最终科学结论；正式多种子实验用 --formal 运行。"
+        ),
     }
-    summary_json = root / "outputs" / "reports" / "pilot_run_summary.json"
+    summary_json = root / "outputs" / "reports" / f"{mode}_run_summary.json"
     dump_json(run_summary, summary_json)
-    print(f"[pilot] 运行摘要: {summary_json}")
+    print(f"[{mode}] 运行摘要: {summary_json}")
 
-    print("\n[pilot] ===== Pilot 汇总 =====")
+    print(f"\n[{mode}] ===== {'正式实验' if args.formal else 'Pilot'} 汇总 =====")
     print(f"  组合总数: {len(results_df)}（预期 {run_summary['expected']}），成功 {n_success}，失败 {n_failed}")
     if n_failed:
         print("  失败明细（详见日志与 pilot_run_summary.json）:")
@@ -198,7 +227,11 @@ def main() -> int:
                   f"seed={e.get('mask_seed')} rate={e.get('rate')} "
                   f"imputer={e.get('imputer')} model={e.get('model', '')}: {e['error'][:160]}")
         return 1
-    print("  全部组合成功。下一步：由项目负责人检查 Pilot 结果后决定是否启动正式多种子实验。")
+    print(
+        "  全部组合成功。下一步：由项目负责人检查 Pilot 结果后决定是否以 --formal 启动正式多种子实验。"
+        if not args.formal
+        else "  正式实验全部成功。可进行统一分析与报告撰写。"
+    )
     return 0
 
 
