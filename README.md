@@ -7,6 +7,16 @@
 > 本项目为《机器学习与模式识别》课程实验（B1 题），不构成临床工具，模型输出不代表
 > 真实个体诊断；数据为公开教学镜像，不是 Framingham Heart Study 完整原始数据库。
 
+## 0. 新成员首次接手（5 分钟清单）
+
+1. `git clone git@github.com:JXF486/MachineLearning-FinalWork.git` 并 `cd MachineLearning-FinalWork`；
+2. 将负责人提供的教学数据集放到 `data/raw/framingham.csv`（**不入 Git**）；
+3. 核对数据完整性：`python scripts/inspect_dataset.py`，或比对 SHA-256 应为
+   `63618ce2dcbef80363ca7fbe4fba3214b5d5976d7fbd96e53b783e5b32a83e06`（见 `data/raw/SOURCE.md`）；
+4. 按 §1 安装环境后依次跑 §2 的 1–5 步（下载脚本会跳过已存在文件、审计、pytest、冒烟、Pilot 162 组）；
+5. **创建自己的分支再开始改动**（Agent 规则见 `AGENTS.md` "三人协作规范"）：成员 A 用
+   `member-a/*`、成员 B 用 `member-b/*`、成员 C 用 `member-c/*`；改动经 PR 合入 `main`。
+
 ## 1. 环境安装
 
 要求 Python ≥ 3.10。已在以下环境实测通过（详见 `outputs/reports/environment.txt`）：
