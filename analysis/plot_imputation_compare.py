@@ -11,6 +11,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+_ROOT = Path(__file__).resolve().parents[1]
+
 for _font in ("Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "DejaVu Sans"):
     try:
         plt.rcParams["font.sans-serif"] = [_font]
@@ -24,6 +26,12 @@ LABELS = {"median_mode": "中位数/众数", "knn": "KNN", "iterative": "迭代�
 COLORS = {"median_mode": "#4C78A8", "knn": "#E45756", "iterative": "#54A24B"}
 
 RATE_COLS = ("missing_rate", "target_simulated_missing_rate", "missingness_rate", "缺失率")
+
+def _summary_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """误差表若含逐特征行，只取 __ALL__ 汇总行，避免把 8 个特征重复计入均值。"""
+    if "feature" in df.columns and (df["feature"] == "__ALL__").any():
+        return df[df["feature"] == "__ALL__"]
+    return df
 
 def _rate_col(df: pd.DataFrame):
     return next((c for c in RATE_COLS if c in df.columns), None)
@@ -54,6 +62,7 @@ def plot_error_curves(errors: pd.DataFrame, out_dir: Path) -> Path | None:
         print(f"[跳过] 误差表字段不足（需缺失率/方法/MAE）：{list(errors.columns)}")
         return None
 
+    errors = _summary_rows(errors)
     space = "标准化空间" if mae_col == "mae_scaled" else "原始量纲"
     fig, axes = plt.subplots(1, 2 if rmse_col else 1, figsize=(12, 4.5), sharex=True)
     axes = np.atleast_1d(axes)
@@ -142,6 +151,7 @@ def plot_dual_evidence(errors: pd.DataFrame, results: pd.DataFrame,
     if not all([rate_col, method_col, mae_col]):
         print("[跳过] 误差表字段不足，无法生成双证据链图")
         return None
+    errors = _summary_rows(errors)
     res_rate = _rate_col(results)
     _require_columns(results, [res_rate, "imputer"], "结果表")
     mean_col, _ = _resolve_auc_channels(results)
@@ -176,7 +186,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="生成成员 C 的插补对照图")
     parser.add_argument("--results", help="主实验结果 CSV（统一字段）")
     parser.add_argument("--errors", help="插补误差汇总 CSV（imputation_error_summary）")
-    parser.add_argument("--out-dir", default="outputs/figures", help="图片输出目录")
+    parser.add_argument(
+        "--out-dir", default=str(_ROOT / "analysis" / "figures"), help="图片输出目录"
+    )
     args = parser.parse_args()
 
     if not args.results and not args.errors:

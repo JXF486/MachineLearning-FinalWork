@@ -13,9 +13,9 @@
 自然缺失保留，不删除行；特征缺失是原始观测的一部分，不计入额外缺失率。
 数据共包含 645 个自然缺失特征单元。缺失主要集中在 `glucose`
 （388 个）、`education`（105 个）、`BPMeds`（53 个）和 `totChol`
-（50 个）；完整统计见 `results/tables/natural_missingness.csv`。
+（50 个）；完整统计见 `outputs/tables/eda/natural_missingness.csv`。
 
-自然缺失分布图见 `results/figures/natural_missingness.png`。
+自然缺失分布图见 `outputs/figures/eda/natural_missingness.png`。
 
 ## 2.3 数据划分与标签隔离
 
@@ -40,5 +40,5 @@
 
 实际新增数采用 `round(rate * 可观测单元数)` 精确抽取。
 训练集和测试集的新增缺失率对应、自然缺失保留情况及关键列各自遮蔽比例
-分别见 `results/tables/missing_pattern_comparison.csv` 和
-`results/tables/concentrated_key_feature_stats.csv`。
+分别见 `outputs/tables/eda/missing_pattern_comparison.csv` 和
+`outputs/tables/eda/concentrated_key_feature_stats.csv`。

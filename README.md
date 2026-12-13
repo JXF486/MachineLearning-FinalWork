@@ -56,6 +56,9 @@ python scripts/download_data.py
 # 2. 数据审计（字段/样本量/标签分布/自然缺失/重复行；输出 JSON+MD+2 张图+字段字典）
 python scripts/inspect_dataset.py
 
+# 2b. 缺失机制核验（可选；输出到 outputs/tables/eda 与 outputs/figures/eda）
+python scripts/analyze_missingness.py
+
 # 3. 单元测试（数据、掩码、插补、模型、流水线、配置）
 pytest -q
 
@@ -86,17 +89,24 @@ B1-Framingham/
 │   ├── data_dictionary.md         # 字段字典（脚本自动生成统计值）
 │   ├── experiment_protocol.md     # 冻结实验协议
 │   ├── decision_log.md            # 技术性调整记录
-│   └── pilot_validation_report.md # Pilot 验证报告
+│   ├── member_ownership.md        # 三人文件归属
+│   ├── merge_review_2026-12-13.md # B/C 合并复审报告
+│   ├── pilot_validation_report.md # Pilot 验证报告
+│   └── report_sections/           # B/C 报告章节原稿与使用说明
 ├── src/b1_framingham/         # 核心模块（config/utils/data/split/missingness/
 │                              # preprocessing/imputers/models/metrics/experiment/plotting）
-├── scripts/                   # download_data / inspect_dataset / run_smoke_test / run_pilot
+├── scripts/                   # download_data / inspect_dataset / analyze_missingness
+│                              # / run_smoke_test / run_pilot
 ├── tests/                     # 单元测试（pytest）
-├── notebooks/01_data_exploration.ipynb  # 仅探索，不承载正式实验逻辑
+├── notebooks/01_data_exploration.ipynb  # B 的 EDA（已执行，仅探索）
+├── analysis/                  # C 的探索性误差分析（非正式结果，见 analysis/README.md）
 └── outputs/
     ├── logs/                  # 运行日志
     ├── reports/               # 审计 JSON/MD、环境记录、Pilot 运行摘要
     ├── tables/                # 逐组结果 CSV 与汇总表（重跑时旧文件归档至 archive/）
+    │   └── eda/               # EDA/缺失机制核验表
     └── figures/               # 01–07 规定图表
+        └── eda/               # EDA/缺失机制核验图
 ```
 
 ## 4. 实验设计要点（详见 docs/experiment_protocol.md）
