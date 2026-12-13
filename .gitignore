@@ -21,3 +21,7 @@ data/raw/framingham.csv
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 仓库根目录误入的数据副本与包标记（2026-12-13 复审修复）
+/framingham.csv
+/__init__.py
