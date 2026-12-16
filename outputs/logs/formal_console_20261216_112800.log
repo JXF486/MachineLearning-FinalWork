@@ -1,0 +1,782 @@
+11:28:06 [INFO] b1.main: 数据划分完成: train=3392(test+=0.1518) test=848(test+=0.1521) split_seed=42
+11:28:06 [INFO] b1.main: 开始正式实验: phase=main rates=[0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9] patterns=['mcar_all_features'] seeds=[42, 43, 44, 45, 46] 总组合数=450
+11:28:06 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.00: train新增0(实际0.0000) test新增0(实际0.0000)
+11:28:06 [INFO] b1.main: 进度 1/450 (失败0): mcar_all_features rate=0.0 median_mode/logistic_regression -> success
+11:28:07 [INFO] b1.main: 进度 2/450 (失败0): mcar_all_features rate=0.0 median_mode/random_forest -> success
+11:28:07 [INFO] b1.main: 进度 3/450 (失败0): mcar_all_features rate=0.0 median_mode/mlp -> success
+11:28:07 [INFO] b1.main: 进度 4/450 (失败0): mcar_all_features rate=0.0 knn/logistic_regression -> success
+11:28:08 [INFO] b1.main: 进度 5/450 (失败0): mcar_all_features rate=0.0 knn/random_forest -> success
+11:28:08 [INFO] b1.main: 进度 6/450 (失败0): mcar_all_features rate=0.0 knn/mlp -> success
+11:28:08 [INFO] b1.main: 进度 7/450 (失败0): mcar_all_features rate=0.0 iterative/logistic_regression -> success
+11:28:09 [INFO] b1.main: 进度 8/450 (失败0): mcar_all_features rate=0.0 iterative/random_forest -> success
+11:28:09 [INFO] b1.main: 进度 9/450 (失败0): mcar_all_features rate=0.0 iterative/mlp -> success
+11:28:09 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:28:09 [INFO] b1.main: 进度 10/450 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:28:10 [INFO] b1.main: 进度 11/450 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:28:10 [INFO] b1.main: 进度 12/450 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:28:11 [INFO] b1.main: 进度 13/450 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:28:12 [INFO] b1.main: 进度 14/450 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:28:12 [INFO] b1.main: 进度 15/450 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:28:12 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:28:12 [INFO] b1.main: 进度 16/450 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:28:13 [INFO] b1.main: 进度 17/450 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:28:13 [INFO] b1.main: 进度 18/450 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:28:13 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:28:13 [INFO] b1.main: 进度 19/450 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:28:14 [INFO] b1.main: 进度 20/450 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:28:14 [INFO] b1.main: 进度 21/450 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:28:16 [INFO] b1.main: 进度 22/450 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:28:16 [INFO] b1.main: 进度 23/450 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:28:17 [INFO] b1.main: 进度 24/450 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:28:17 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:28:17 [INFO] b1.main: 进度 25/450 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:28:18 [INFO] b1.main: 进度 26/450 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:28:18 [INFO] b1.main: 进度 27/450 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:28:18 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:28:18 [INFO] b1.main: 进度 28/450 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:28:18 [INFO] b1.main: 进度 29/450 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:28:18 [INFO] b1.main: 进度 30/450 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:28:21 [INFO] b1.main: 进度 31/450 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:28:21 [INFO] b1.main: 进度 32/450 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:28:21 [INFO] b1.main: 进度 33/450 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:28:22 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:28:22 [INFO] b1.main: 进度 34/450 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:28:22 [INFO] b1.main: 进度 35/450 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:28:22 [INFO] b1.main: 进度 36/450 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:28:22 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:28:23 [INFO] b1.main: 进度 37/450 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:28:23 [INFO] b1.main: 进度 38/450 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:28:23 [INFO] b1.main: 进度 39/450 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:28:26 [INFO] b1.main: 进度 40/450 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:28:27 [INFO] b1.main: 进度 41/450 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:28:27 [INFO] b1.main: 进度 42/450 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:28:27 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:28:27 [INFO] b1.main: 进度 43/450 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:28:28 [INFO] b1.main: 进度 44/450 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:28:28 [INFO] b1.main: 进度 45/450 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:28:28 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.50: train新增25177(实际0.5000) test新增6300(实际0.5000)
+11:28:28 [INFO] b1.main: 进度 46/450 (失败0): mcar_all_features rate=0.5 median_mode/logistic_regression -> success
+11:28:29 [INFO] b1.main: 进度 47/450 (失败0): mcar_all_features rate=0.5 median_mode/random_forest -> success
+11:28:29 [INFO] b1.main: 进度 48/450 (失败0): mcar_all_features rate=0.5 median_mode/mlp -> success
+11:28:32 [INFO] b1.main: 进度 49/450 (失败0): mcar_all_features rate=0.5 knn/logistic_regression -> success
+11:28:33 [INFO] b1.main: 进度 50/450 (失败0): mcar_all_features rate=0.5 knn/random_forest -> success
+11:28:33 [INFO] b1.main: 进度 51/450 (失败0): mcar_all_features rate=0.5 knn/mlp -> success
+11:28:33 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:28:33 [INFO] b1.main: 进度 52/450 (失败0): mcar_all_features rate=0.5 iterative/logistic_regression -> success
+11:28:34 [INFO] b1.main: 进度 53/450 (失败0): mcar_all_features rate=0.5 iterative/random_forest -> success
+11:28:34 [INFO] b1.main: 进度 54/450 (失败0): mcar_all_features rate=0.5 iterative/mlp -> success
+11:28:34 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.60: train新增30212(实际0.6000) test新增7561(实际0.6000)
+11:28:34 [INFO] b1.main: 进度 55/450 (失败0): mcar_all_features rate=0.6 median_mode/logistic_regression -> success
+11:28:35 [INFO] b1.main: 进度 56/450 (失败0): mcar_all_features rate=0.6 median_mode/random_forest -> success
+11:28:35 [INFO] b1.main: 进度 57/450 (失败0): mcar_all_features rate=0.6 median_mode/mlp -> success
+11:28:38 [INFO] b1.main: 进度 58/450 (失败0): mcar_all_features rate=0.6 knn/logistic_regression -> success
+11:28:39 [INFO] b1.main: 进度 59/450 (失败0): mcar_all_features rate=0.6 knn/random_forest -> success
+11:28:39 [INFO] b1.main: 进度 60/450 (失败0): mcar_all_features rate=0.6 knn/mlp -> success
+11:28:39 [INFO] b1.main: 进度 61/450 (失败0): mcar_all_features rate=0.6 iterative/logistic_regression -> success
+11:28:40 [INFO] b1.main: 进度 62/450 (失败0): mcar_all_features rate=0.6 iterative/random_forest -> success
+11:28:40 [INFO] b1.main: 进度 63/450 (失败0): mcar_all_features rate=0.6 iterative/mlp -> success
+11:28:40 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.70: train新增35248(实际0.7000) test新增8821(实际0.7000)
+11:28:40 [INFO] b1.main: 进度 64/450 (失败0): mcar_all_features rate=0.7 median_mode/logistic_regression -> success
+11:28:41 [INFO] b1.main: 进度 65/450 (失败0): mcar_all_features rate=0.7 median_mode/random_forest -> success
+11:28:41 [INFO] b1.main: 进度 66/450 (失败0): mcar_all_features rate=0.7 median_mode/mlp -> success
+11:28:47 [INFO] b1.main: 进度 67/450 (失败0): mcar_all_features rate=0.7 knn/logistic_regression -> success
+11:28:49 [INFO] b1.main: 进度 68/450 (失败0): mcar_all_features rate=0.7 knn/random_forest -> success
+11:28:49 [INFO] b1.main: 进度 69/450 (失败0): mcar_all_features rate=0.7 knn/mlp -> success
+11:28:49 [INFO] b1.main: 进度 70/450 (失败0): mcar_all_features rate=0.7 iterative/logistic_regression -> success
+11:28:51 [INFO] b1.main: 进度 71/450 (失败0): mcar_all_features rate=0.7 iterative/random_forest -> success
+11:28:51 [INFO] b1.main: 进度 72/450 (失败0): mcar_all_features rate=0.7 iterative/mlp -> success
+11:28:51 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.80: train新增40283(实际0.8000) test新增10081(实际0.8000)
+11:28:51 [INFO] b1.main: 进度 73/450 (失败0): mcar_all_features rate=0.8 median_mode/logistic_regression -> success
+11:28:52 [INFO] b1.main: 进度 74/450 (失败0): mcar_all_features rate=0.8 median_mode/random_forest -> success
+11:28:52 [INFO] b1.main: 进度 75/450 (失败0): mcar_all_features rate=0.8 median_mode/mlp -> success
+11:28:57 [INFO] b1.main: 进度 76/450 (失败0): mcar_all_features rate=0.8 knn/logistic_regression -> success
+11:28:58 [INFO] b1.main: 进度 77/450 (失败0): mcar_all_features rate=0.8 knn/random_forest -> success
+11:28:58 [INFO] b1.main: 进度 78/450 (失败0): mcar_all_features rate=0.8 knn/mlp -> success
+11:28:58 [INFO] b1.main: 进度 79/450 (失败0): mcar_all_features rate=0.8 iterative/logistic_regression -> success
+11:29:00 [INFO] b1.main: 进度 80/450 (失败0): mcar_all_features rate=0.8 iterative/random_forest -> success
+11:29:00 [INFO] b1.main: 进度 81/450 (失败0): mcar_all_features rate=0.8 iterative/mlp -> success
+11:29:00 [INFO] b1.main: 掩码 seed=42 pattern=mcar_all_features rate=0.90: train新增45319(实际0.9000) test新增11341(实际0.9000)
+11:29:00 [INFO] b1.main: 进度 82/450 (失败0): mcar_all_features rate=0.9 median_mode/logistic_regression -> success
+11:29:01 [INFO] b1.main: 进度 83/450 (失败0): mcar_all_features rate=0.9 median_mode/random_forest -> success
+11:29:01 [INFO] b1.main: 进度 84/450 (失败0): mcar_all_features rate=0.9 median_mode/mlp -> success
+11:29:04 [INFO] b1.main: 进度 85/450 (失败0): mcar_all_features rate=0.9 knn/logistic_regression -> success
+11:29:05 [INFO] b1.main: 进度 86/450 (失败0): mcar_all_features rate=0.9 knn/random_forest -> success
+11:29:05 [INFO] b1.main: 进度 87/450 (失败0): mcar_all_features rate=0.9 knn/mlp -> success
+11:29:05 [INFO] b1.main: 进度 88/450 (失败0): mcar_all_features rate=0.9 iterative/logistic_regression -> success
+11:29:06 [INFO] b1.main: 进度 89/450 (失败0): mcar_all_features rate=0.9 iterative/random_forest -> success
+11:29:06 [INFO] b1.main: 进度 90/450 (失败0): mcar_all_features rate=0.9 iterative/mlp -> success
+11:29:06 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.00: train新增0(实际0.0000) test新增0(实际0.0000)
+11:29:06 [INFO] b1.main: 0% 基线复用 seed=43 pattern=mcar_all_features: 9 行复用首个种子结果（is_reused_baseline=True，不计独立重复）
+11:29:06 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:29:06 [INFO] b1.main: 进度 100/450 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:29:07 [INFO] b1.main: 进度 101/450 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:29:07 [INFO] b1.main: 进度 102/450 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:29:08 [INFO] b1.main: 进度 103/450 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:29:09 [INFO] b1.main: 进度 104/450 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:29:09 [INFO] b1.main: 进度 105/450 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:29:09 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:29:09 [INFO] b1.main: 进度 106/450 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:29:10 [INFO] b1.main: 进度 107/450 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:29:10 [INFO] b1.main: 进度 108/450 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:29:10 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:29:10 [INFO] b1.main: 进度 109/450 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:29:11 [INFO] b1.main: 进度 110/450 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:29:11 [INFO] b1.main: 进度 111/450 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:29:13 [INFO] b1.main: 进度 112/450 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:29:14 [INFO] b1.main: 进度 113/450 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:29:14 [INFO] b1.main: 进度 114/450 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:29:14 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:29:14 [INFO] b1.main: 进度 115/450 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:29:15 [INFO] b1.main: 进度 116/450 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:29:15 [INFO] b1.main: 进度 117/450 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:29:15 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:29:15 [INFO] b1.main: 进度 118/450 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:29:16 [INFO] b1.main: 进度 119/450 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:29:16 [INFO] b1.main: 进度 120/450 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:29:18 [INFO] b1.main: 进度 121/450 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:29:19 [INFO] b1.main: 进度 122/450 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:29:19 [INFO] b1.main: 进度 123/450 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:29:19 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:29:19 [INFO] b1.main: 进度 124/450 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:29:20 [INFO] b1.main: 进度 125/450 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:29:20 [INFO] b1.main: 进度 126/450 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:29:20 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:29:20 [INFO] b1.main: 进度 127/450 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:29:21 [INFO] b1.main: 进度 128/450 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:29:21 [INFO] b1.main: 进度 129/450 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:29:24 [INFO] b1.main: 进度 130/450 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:29:25 [INFO] b1.main: 进度 131/450 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:29:25 [INFO] b1.main: 进度 132/450 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:29:25 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:29:25 [INFO] b1.main: 进度 133/450 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:29:26 [INFO] b1.main: 进度 134/450 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:29:26 [INFO] b1.main: 进度 135/450 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:29:26 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.50: train新增25177(实际0.5000) test新增6300(实际0.5000)
+11:29:26 [INFO] b1.main: 进度 136/450 (失败0): mcar_all_features rate=0.5 median_mode/logistic_regression -> success
+11:29:27 [INFO] b1.main: 进度 137/450 (失败0): mcar_all_features rate=0.5 median_mode/random_forest -> success
+11:29:27 [INFO] b1.main: 进度 138/450 (失败0): mcar_all_features rate=0.5 median_mode/mlp -> success
+11:29:30 [INFO] b1.main: 进度 139/450 (失败0): mcar_all_features rate=0.5 knn/logistic_regression -> success
+11:29:31 [INFO] b1.main: 进度 140/450 (失败0): mcar_all_features rate=0.5 knn/random_forest -> success
+11:29:31 [INFO] b1.main: 进度 141/450 (失败0): mcar_all_features rate=0.5 knn/mlp -> success
+11:29:31 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:29:31 [INFO] b1.main: 进度 142/450 (失败0): mcar_all_features rate=0.5 iterative/logistic_regression -> success
+11:29:32 [INFO] b1.main: 进度 143/450 (失败0): mcar_all_features rate=0.5 iterative/random_forest -> success
+11:29:32 [INFO] b1.main: 进度 144/450 (失败0): mcar_all_features rate=0.5 iterative/mlp -> success
+11:29:32 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.60: train新增30212(实际0.6000) test新增7561(实际0.6000)
+11:29:32 [INFO] b1.main: 进度 145/450 (失败0): mcar_all_features rate=0.6 median_mode/logistic_regression -> success
+11:29:33 [INFO] b1.main: 进度 146/450 (失败0): mcar_all_features rate=0.6 median_mode/random_forest -> success
+11:29:33 [INFO] b1.main: 进度 147/450 (失败0): mcar_all_features rate=0.6 median_mode/mlp -> success
+11:29:36 [INFO] b1.main: 进度 148/450 (失败0): mcar_all_features rate=0.6 knn/logistic_regression -> success
+11:29:37 [INFO] b1.main: 进度 149/450 (失败0): mcar_all_features rate=0.6 knn/random_forest -> success
+11:29:37 [INFO] b1.main: 进度 150/450 (失败0): mcar_all_features rate=0.6 knn/mlp -> success
+11:29:37 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:29:37 [INFO] b1.main: 进度 151/450 (失败0): mcar_all_features rate=0.6 iterative/logistic_regression -> success
+11:29:38 [INFO] b1.main: 进度 152/450 (失败0): mcar_all_features rate=0.6 iterative/random_forest -> success
+11:29:38 [INFO] b1.main: 进度 153/450 (失败0): mcar_all_features rate=0.6 iterative/mlp -> success
+11:29:38 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.70: train新增35248(实际0.7000) test新增8821(实际0.7000)
+11:29:38 [INFO] b1.main: 进度 154/450 (失败0): mcar_all_features rate=0.7 median_mode/logistic_regression -> success
+11:29:38 [INFO] b1.main: 进度 155/450 (失败0): mcar_all_features rate=0.7 median_mode/random_forest -> success
+11:29:39 [INFO] b1.main: 进度 156/450 (失败0): mcar_all_features rate=0.7 median_mode/mlp -> success
+11:29:42 [INFO] b1.main: 进度 157/450 (失败0): mcar_all_features rate=0.7 knn/logistic_regression -> success
+11:29:42 [INFO] b1.main: 进度 158/450 (失败0): mcar_all_features rate=0.7 knn/random_forest -> success
+11:29:43 [INFO] b1.main: 进度 159/450 (失败0): mcar_all_features rate=0.7 knn/mlp -> success
+11:29:43 [INFO] b1.main: 进度 160/450 (失败0): mcar_all_features rate=0.7 iterative/logistic_regression -> success
+11:29:43 [INFO] b1.main: 进度 161/450 (失败0): mcar_all_features rate=0.7 iterative/random_forest -> success
+11:29:43 [INFO] b1.main: 进度 162/450 (失败0): mcar_all_features rate=0.7 iterative/mlp -> success
+11:29:43 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.80: train新增40283(实际0.8000) test新增10081(实际0.8000)
+11:29:43 [INFO] b1.main: 进度 163/450 (失败0): mcar_all_features rate=0.8 median_mode/logistic_regression -> success
+11:29:44 [INFO] b1.main: 进度 164/450 (失败0): mcar_all_features rate=0.8 median_mode/random_forest -> success
+11:29:44 [INFO] b1.main: 进度 165/450 (失败0): mcar_all_features rate=0.8 median_mode/mlp -> success
+11:29:47 [INFO] b1.main: 进度 166/450 (失败0): mcar_all_features rate=0.8 knn/logistic_regression -> success
+11:29:48 [INFO] b1.main: 进度 167/450 (失败0): mcar_all_features rate=0.8 knn/random_forest -> success
+11:29:48 [INFO] b1.main: 进度 168/450 (失败0): mcar_all_features rate=0.8 knn/mlp -> success
+11:29:48 [INFO] b1.main: 进度 169/450 (失败0): mcar_all_features rate=0.8 iterative/logistic_regression -> success
+11:29:49 [INFO] b1.main: 进度 170/450 (失败0): mcar_all_features rate=0.8 iterative/random_forest -> success
+11:29:49 [INFO] b1.main: 进度 171/450 (失败0): mcar_all_features rate=0.8 iterative/mlp -> success
+11:29:49 [INFO] b1.main: 掩码 seed=43 pattern=mcar_all_features rate=0.90: train新增45319(实际0.9000) test新增11341(实际0.9000)
+11:29:49 [INFO] b1.main: 进度 172/450 (失败0): mcar_all_features rate=0.9 median_mode/logistic_regression -> success
+11:29:49 [INFO] b1.main: 进度 173/450 (失败0): mcar_all_features rate=0.9 median_mode/random_forest -> success
+11:29:49 [INFO] b1.main: 进度 174/450 (失败0): mcar_all_features rate=0.9 median_mode/mlp -> success
+11:29:52 [INFO] b1.main: 进度 175/450 (失败0): mcar_all_features rate=0.9 knn/logistic_regression -> success
+11:29:52 [INFO] b1.main: 进度 176/450 (失败0): mcar_all_features rate=0.9 knn/random_forest -> success
+11:29:52 [INFO] b1.main: 进度 177/450 (失败0): mcar_all_features rate=0.9 knn/mlp -> success
+11:29:52 [INFO] b1.main: 进度 178/450 (失败0): mcar_all_features rate=0.9 iterative/logistic_regression -> success
+11:29:53 [INFO] b1.main: 进度 179/450 (失败0): mcar_all_features rate=0.9 iterative/random_forest -> success
+11:29:53 [INFO] b1.main: 进度 180/450 (失败0): mcar_all_features rate=0.9 iterative/mlp -> success
+11:29:53 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.00: train新增0(实际0.0000) test新增0(实际0.0000)
+11:29:53 [INFO] b1.main: 0% 基线复用 seed=44 pattern=mcar_all_features: 9 行复用首个种子结果（is_reused_baseline=True，不计独立重复）
+11:29:53 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:29:53 [INFO] b1.main: 进度 190/450 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:29:54 [INFO] b1.main: 进度 191/450 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:29:54 [INFO] b1.main: 进度 192/450 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:29:55 [INFO] b1.main: 进度 193/450 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:29:55 [INFO] b1.main: 进度 194/450 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:29:56 [INFO] b1.main: 进度 195/450 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:29:56 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:29:56 [INFO] b1.main: 进度 196/450 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:29:56 [INFO] b1.main: 进度 197/450 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:29:57 [INFO] b1.main: 进度 198/450 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:29:57 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:29:57 [INFO] b1.main: 进度 199/450 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:29:57 [INFO] b1.main: 进度 200/450 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:29:57 [INFO] b1.main: 进度 201/450 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:29:59 [INFO] b1.main: 进度 202/450 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:30:00 [INFO] b1.main: 进度 203/450 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:30:00 [INFO] b1.main: 进度 204/450 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:30:00 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:00 [INFO] b1.main: 进度 205/450 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:30:01 [INFO] b1.main: 进度 206/450 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:30:01 [INFO] b1.main: 进度 207/450 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:30:01 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:30:01 [INFO] b1.main: 进度 208/450 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:30:01 [INFO] b1.main: 进度 209/450 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:30:01 [INFO] b1.main: 进度 210/450 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:30:04 [INFO] b1.main: 进度 211/450 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:30:04 [INFO] b1.main: 进度 212/450 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:30:04 [INFO] b1.main: 进度 213/450 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:30:05 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:05 [INFO] b1.main: 进度 214/450 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:30:05 [INFO] b1.main: 进度 215/450 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:30:05 [INFO] b1.main: 进度 216/450 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:30:05 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:30:05 [INFO] b1.main: 进度 217/450 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:30:06 [INFO] b1.main: 进度 218/450 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:30:06 [INFO] b1.main: 进度 219/450 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:30:09 [INFO] b1.main: 进度 220/450 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:30:10 [INFO] b1.main: 进度 221/450 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:30:10 [INFO] b1.main: 进度 222/450 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:30:10 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:10 [INFO] b1.main: 进度 223/450 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:30:11 [INFO] b1.main: 进度 224/450 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:30:11 [INFO] b1.main: 进度 225/450 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:30:11 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.50: train新增25177(实际0.5000) test新增6300(实际0.5000)
+11:30:11 [INFO] b1.main: 进度 226/450 (失败0): mcar_all_features rate=0.5 median_mode/logistic_regression -> success
+11:30:12 [INFO] b1.main: 进度 227/450 (失败0): mcar_all_features rate=0.5 median_mode/random_forest -> success
+11:30:12 [INFO] b1.main: 进度 228/450 (失败0): mcar_all_features rate=0.5 median_mode/mlp -> success
+11:30:15 [INFO] b1.main: 进度 229/450 (失败0): mcar_all_features rate=0.5 knn/logistic_regression -> success
+11:30:15 [INFO] b1.main: 进度 230/450 (失败0): mcar_all_features rate=0.5 knn/random_forest -> success
+11:30:16 [INFO] b1.main: 进度 231/450 (失败0): mcar_all_features rate=0.5 knn/mlp -> success
+11:30:16 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:16 [INFO] b1.main: 进度 232/450 (失败0): mcar_all_features rate=0.5 iterative/logistic_regression -> success
+11:30:16 [INFO] b1.main: 进度 233/450 (失败0): mcar_all_features rate=0.5 iterative/random_forest -> success
+11:30:17 [INFO] b1.main: 进度 234/450 (失败0): mcar_all_features rate=0.5 iterative/mlp -> success
+11:30:17 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.60: train新增30212(实际0.6000) test新增7561(实际0.6000)
+11:30:17 [INFO] b1.main: 进度 235/450 (失败0): mcar_all_features rate=0.6 median_mode/logistic_regression -> success
+11:30:17 [INFO] b1.main: 进度 236/450 (失败0): mcar_all_features rate=0.6 median_mode/random_forest -> success
+11:30:17 [INFO] b1.main: 进度 237/450 (失败0): mcar_all_features rate=0.6 median_mode/mlp -> success
+11:30:21 [INFO] b1.main: 进度 238/450 (失败0): mcar_all_features rate=0.6 knn/logistic_regression -> success
+11:30:21 [INFO] b1.main: 进度 239/450 (失败0): mcar_all_features rate=0.6 knn/random_forest -> success
+11:30:22 [INFO] b1.main: 进度 240/450 (失败0): mcar_all_features rate=0.6 knn/mlp -> success
+11:30:22 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:22 [INFO] b1.main: 进度 241/450 (失败0): mcar_all_features rate=0.6 iterative/logistic_regression -> success
+11:30:22 [INFO] b1.main: 进度 242/450 (失败0): mcar_all_features rate=0.6 iterative/random_forest -> success
+11:30:23 [INFO] b1.main: 进度 243/450 (失败0): mcar_all_features rate=0.6 iterative/mlp -> success
+11:30:23 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.70: train新增35248(实际0.7000) test新增8821(实际0.7000)
+11:30:23 [INFO] b1.main: 进度 244/450 (失败0): mcar_all_features rate=0.7 median_mode/logistic_regression -> success
+11:30:23 [INFO] b1.main: 进度 245/450 (失败0): mcar_all_features rate=0.7 median_mode/random_forest -> success
+11:30:23 [INFO] b1.main: 进度 246/450 (失败0): mcar_all_features rate=0.7 median_mode/mlp -> success
+11:30:27 [INFO] b1.main: 进度 247/450 (失败0): mcar_all_features rate=0.7 knn/logistic_regression -> success
+11:30:27 [INFO] b1.main: 进度 248/450 (失败0): mcar_all_features rate=0.7 knn/random_forest -> success
+11:30:27 [INFO] b1.main: 进度 249/450 (失败0): mcar_all_features rate=0.7 knn/mlp -> success
+11:30:27 [INFO] b1.main: 进度 250/450 (失败0): mcar_all_features rate=0.7 iterative/logistic_regression -> success
+11:30:28 [INFO] b1.main: 进度 251/450 (失败0): mcar_all_features rate=0.7 iterative/random_forest -> success
+11:30:28 [INFO] b1.main: 进度 252/450 (失败0): mcar_all_features rate=0.7 iterative/mlp -> success
+11:30:28 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.80: train新增40283(实际0.8000) test新增10081(实际0.8000)
+11:30:28 [INFO] b1.main: 进度 253/450 (失败0): mcar_all_features rate=0.8 median_mode/logistic_regression -> success
+11:30:29 [INFO] b1.main: 进度 254/450 (失败0): mcar_all_features rate=0.8 median_mode/random_forest -> success
+11:30:29 [INFO] b1.main: 进度 255/450 (失败0): mcar_all_features rate=0.8 median_mode/mlp -> success
+11:30:32 [INFO] b1.main: 进度 256/450 (失败0): mcar_all_features rate=0.8 knn/logistic_regression -> success
+11:30:33 [INFO] b1.main: 进度 257/450 (失败0): mcar_all_features rate=0.8 knn/random_forest -> success
+11:30:33 [INFO] b1.main: 进度 258/450 (失败0): mcar_all_features rate=0.8 knn/mlp -> success
+11:30:33 [INFO] b1.main: 进度 259/450 (失败0): mcar_all_features rate=0.8 iterative/logistic_regression -> success
+11:30:33 [INFO] b1.main: 进度 260/450 (失败0): mcar_all_features rate=0.8 iterative/random_forest -> success
+11:30:34 [INFO] b1.main: 进度 261/450 (失败0): mcar_all_features rate=0.8 iterative/mlp -> success
+11:30:34 [INFO] b1.main: 掩码 seed=44 pattern=mcar_all_features rate=0.90: train新增45319(实际0.9000) test新增11341(实际0.9000)
+11:30:34 [INFO] b1.main: 进度 262/450 (失败0): mcar_all_features rate=0.9 median_mode/logistic_regression -> success
+11:30:34 [INFO] b1.main: 进度 263/450 (失败0): mcar_all_features rate=0.9 median_mode/random_forest -> success
+11:30:34 [INFO] b1.main: 进度 264/450 (失败0): mcar_all_features rate=0.9 median_mode/mlp -> success
+11:30:36 [INFO] b1.main: 进度 265/450 (失败0): mcar_all_features rate=0.9 knn/logistic_regression -> success
+11:30:37 [INFO] b1.main: 进度 266/450 (失败0): mcar_all_features rate=0.9 knn/random_forest -> success
+11:30:37 [INFO] b1.main: 进度 267/450 (失败0): mcar_all_features rate=0.9 knn/mlp -> success
+11:30:37 [INFO] b1.main: 进度 268/450 (失败0): mcar_all_features rate=0.9 iterative/logistic_regression -> success
+11:30:38 [INFO] b1.main: 进度 269/450 (失败0): mcar_all_features rate=0.9 iterative/random_forest -> success
+11:30:38 [INFO] b1.main: 进度 270/450 (失败0): mcar_all_features rate=0.9 iterative/mlp -> success
+11:30:38 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.00: train新增0(实际0.0000) test新增0(实际0.0000)
+11:30:38 [INFO] b1.main: 0% 基线复用 seed=45 pattern=mcar_all_features: 9 行复用首个种子结果（is_reused_baseline=True，不计独立重复）
+11:30:38 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:30:38 [INFO] b1.main: 进度 280/450 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:30:39 [INFO] b1.main: 进度 281/450 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:30:39 [INFO] b1.main: 进度 282/450 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:30:40 [INFO] b1.main: 进度 283/450 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:30:40 [INFO] b1.main: 进度 284/450 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:30:41 [INFO] b1.main: 进度 285/450 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:30:41 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:41 [INFO] b1.main: 进度 286/450 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:30:42 [INFO] b1.main: 进度 287/450 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:30:42 [INFO] b1.main: 进度 288/450 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:30:42 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:30:42 [INFO] b1.main: 进度 289/450 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:30:43 [INFO] b1.main: 进度 290/450 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:30:43 [INFO] b1.main: 进度 291/450 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:30:45 [INFO] b1.main: 进度 292/450 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:30:46 [INFO] b1.main: 进度 293/450 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:30:46 [INFO] b1.main: 进度 294/450 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:30:47 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:47 [INFO] b1.main: 进度 295/450 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:30:47 [INFO] b1.main: 进度 296/450 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:30:48 [INFO] b1.main: 进度 297/450 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:30:48 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:30:48 [INFO] b1.main: 进度 298/450 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:30:48 [INFO] b1.main: 进度 299/450 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:30:49 [INFO] b1.main: 进度 300/450 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:30:51 [INFO] b1.main: 进度 301/450 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:30:52 [INFO] b1.main: 进度 302/450 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:30:52 [INFO] b1.main: 进度 303/450 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:30:52 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:52 [INFO] b1.main: 进度 304/450 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:30:53 [INFO] b1.main: 进度 305/450 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:30:53 [INFO] b1.main: 进度 306/450 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:30:53 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:30:53 [INFO] b1.main: 进度 307/450 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:30:54 [INFO] b1.main: 进度 308/450 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:30:54 [INFO] b1.main: 进度 309/450 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:30:57 [INFO] b1.main: 进度 310/450 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:30:58 [INFO] b1.main: 进度 311/450 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:30:58 [INFO] b1.main: 进度 312/450 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:30:58 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:30:58 [INFO] b1.main: 进度 313/450 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:30:59 [INFO] b1.main: 进度 314/450 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:30:59 [INFO] b1.main: 进度 315/450 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:30:59 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.50: train新增25177(实际0.5000) test新增6300(实际0.5000)
+11:30:59 [INFO] b1.main: 进度 316/450 (失败0): mcar_all_features rate=0.5 median_mode/logistic_regression -> success
+11:31:00 [INFO] b1.main: 进度 317/450 (失败0): mcar_all_features rate=0.5 median_mode/random_forest -> success
+11:31:00 [INFO] b1.main: 进度 318/450 (失败0): mcar_all_features rate=0.5 median_mode/mlp -> success
+11:31:03 [INFO] b1.main: 进度 319/450 (失败0): mcar_all_features rate=0.5 knn/logistic_regression -> success
+11:31:03 [INFO] b1.main: 进度 320/450 (失败0): mcar_all_features rate=0.5 knn/random_forest -> success
+11:31:03 [INFO] b1.main: 进度 321/450 (失败0): mcar_all_features rate=0.5 knn/mlp -> success
+11:31:03 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:31:04 [INFO] b1.main: 进度 322/450 (失败0): mcar_all_features rate=0.5 iterative/logistic_regression -> success
+11:31:04 [INFO] b1.main: 进度 323/450 (失败0): mcar_all_features rate=0.5 iterative/random_forest -> success
+11:31:04 [INFO] b1.main: 进度 324/450 (失败0): mcar_all_features rate=0.5 iterative/mlp -> success
+11:31:04 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.60: train新增30212(实际0.6000) test新增7561(实际0.6000)
+11:31:04 [INFO] b1.main: 进度 325/450 (失败0): mcar_all_features rate=0.6 median_mode/logistic_regression -> success
+11:31:05 [INFO] b1.main: 进度 326/450 (失败0): mcar_all_features rate=0.6 median_mode/random_forest -> success
+11:31:05 [INFO] b1.main: 进度 327/450 (失败0): mcar_all_features rate=0.6 median_mode/mlp -> success
+11:31:08 [INFO] b1.main: 进度 328/450 (失败0): mcar_all_features rate=0.6 knn/logistic_regression -> success
+11:31:09 [INFO] b1.main: 进度 329/450 (失败0): mcar_all_features rate=0.6 knn/random_forest -> success
+11:31:09 [INFO] b1.main: 进度 330/450 (失败0): mcar_all_features rate=0.6 knn/mlp -> success
+11:31:09 [INFO] b1.main: 进度 331/450 (失败0): mcar_all_features rate=0.6 iterative/logistic_regression -> success
+11:31:10 [INFO] b1.main: 进度 332/450 (失败0): mcar_all_features rate=0.6 iterative/random_forest -> success
+11:31:10 [INFO] b1.main: 进度 333/450 (失败0): mcar_all_features rate=0.6 iterative/mlp -> success
+11:31:10 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.70: train新增35248(实际0.7000) test新增8821(实际0.7000)
+11:31:10 [INFO] b1.main: 进度 334/450 (失败0): mcar_all_features rate=0.7 median_mode/logistic_regression -> success
+11:31:10 [INFO] b1.main: 进度 335/450 (失败0): mcar_all_features rate=0.7 median_mode/random_forest -> success
+11:31:10 [INFO] b1.main: 进度 336/450 (失败0): mcar_all_features rate=0.7 median_mode/mlp -> success
+11:31:13 [INFO] b1.main: 进度 337/450 (失败0): mcar_all_features rate=0.7 knn/logistic_regression -> success
+11:31:14 [INFO] b1.main: 进度 338/450 (失败0): mcar_all_features rate=0.7 knn/random_forest -> success
+11:31:14 [INFO] b1.main: 进度 339/450 (失败0): mcar_all_features rate=0.7 knn/mlp -> success
+11:31:14 [INFO] b1.main: 进度 340/450 (失败0): mcar_all_features rate=0.7 iterative/logistic_regression -> success
+11:31:15 [INFO] b1.main: 进度 341/450 (失败0): mcar_all_features rate=0.7 iterative/random_forest -> success
+11:31:15 [INFO] b1.main: 进度 342/450 (失败0): mcar_all_features rate=0.7 iterative/mlp -> success
+11:31:15 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.80: train新增40283(实际0.8000) test新增10081(实际0.8000)
+11:31:15 [INFO] b1.main: 进度 343/450 (失败0): mcar_all_features rate=0.8 median_mode/logistic_regression -> success
+11:31:16 [INFO] b1.main: 进度 344/450 (失败0): mcar_all_features rate=0.8 median_mode/random_forest -> success
+11:31:16 [INFO] b1.main: 进度 345/450 (失败0): mcar_all_features rate=0.8 median_mode/mlp -> success
+11:31:18 [INFO] b1.main: 进度 346/450 (失败0): mcar_all_features rate=0.8 knn/logistic_regression -> success
+11:31:19 [INFO] b1.main: 进度 347/450 (失败0): mcar_all_features rate=0.8 knn/random_forest -> success
+11:31:19 [INFO] b1.main: 进度 348/450 (失败0): mcar_all_features rate=0.8 knn/mlp -> success
+11:31:19 [INFO] b1.main: 进度 349/450 (失败0): mcar_all_features rate=0.8 iterative/logistic_regression -> success
+11:31:20 [INFO] b1.main: 进度 350/450 (失败0): mcar_all_features rate=0.8 iterative/random_forest -> success
+11:31:20 [INFO] b1.main: 进度 351/450 (失败0): mcar_all_features rate=0.8 iterative/mlp -> success
+11:31:20 [INFO] b1.main: 掩码 seed=45 pattern=mcar_all_features rate=0.90: train新增45319(实际0.9000) test新增11341(实际0.9000)
+11:31:20 [INFO] b1.main: 进度 352/450 (失败0): mcar_all_features rate=0.9 median_mode/logistic_regression -> success
+11:31:21 [INFO] b1.main: 进度 353/450 (失败0): mcar_all_features rate=0.9 median_mode/random_forest -> success
+11:31:21 [INFO] b1.main: 进度 354/450 (失败0): mcar_all_features rate=0.9 median_mode/mlp -> success
+11:31:23 [INFO] b1.main: 进度 355/450 (失败0): mcar_all_features rate=0.9 knn/logistic_regression -> success
+11:31:23 [INFO] b1.main: 进度 356/450 (失败0): mcar_all_features rate=0.9 knn/random_forest -> success
+11:31:23 [INFO] b1.main: 进度 357/450 (失败0): mcar_all_features rate=0.9 knn/mlp -> success
+11:31:23 [INFO] b1.main: 进度 358/450 (失败0): mcar_all_features rate=0.9 iterative/logistic_regression -> success
+11:31:24 [INFO] b1.main: 进度 359/450 (失败0): mcar_all_features rate=0.9 iterative/random_forest -> success
+11:31:24 [INFO] b1.main: 进度 360/450 (失败0): mcar_all_features rate=0.9 iterative/mlp -> success
+11:31:24 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.00: train新增0(实际0.0000) test新增0(实际0.0000)
+11:31:24 [INFO] b1.main: 0% 基线复用 seed=46 pattern=mcar_all_features: 9 行复用首个种子结果（is_reused_baseline=True，不计独立重复）
+11:31:24 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:31:24 [INFO] b1.main: 进度 370/450 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:31:25 [INFO] b1.main: 进度 371/450 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:31:25 [INFO] b1.main: 进度 372/450 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:31:26 [INFO] b1.main: 进度 373/450 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:31:27 [INFO] b1.main: 进度 374/450 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:31:27 [INFO] b1.main: 进度 375/450 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:31:27 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:31:27 [INFO] b1.main: 进度 376/450 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:31:28 [INFO] b1.main: 进度 377/450 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:31:28 [INFO] b1.main: 进度 378/450 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:31:28 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:31:28 [INFO] b1.main: 进度 379/450 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:31:28 [INFO] b1.main: 进度 380/450 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:31:28 [INFO] b1.main: 进度 381/450 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:31:30 [INFO] b1.main: 进度 382/450 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:31:31 [INFO] b1.main: 进度 383/450 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:31:31 [INFO] b1.main: 进度 384/450 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:31:31 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:31:31 [INFO] b1.main: 进度 385/450 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:31:32 [INFO] b1.main: 进度 386/450 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:31:32 [INFO] b1.main: 进度 387/450 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:31:32 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:31:32 [INFO] b1.main: 进度 388/450 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:31:33 [INFO] b1.main: 进度 389/450 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:31:33 [INFO] b1.main: 进度 390/450 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:31:35 [INFO] b1.main: 进度 391/450 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:31:36 [INFO] b1.main: 进度 392/450 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:31:36 [INFO] b1.main: 进度 393/450 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:31:36 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:31:36 [INFO] b1.main: 进度 394/450 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:31:37 [INFO] b1.main: 进度 395/450 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:31:37 [INFO] b1.main: 进度 396/450 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:31:37 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:31:37 [INFO] b1.main: 进度 397/450 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:31:38 [INFO] b1.main: 进度 398/450 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:31:38 [INFO] b1.main: 进度 399/450 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:31:41 [INFO] b1.main: 进度 400/450 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:31:41 [INFO] b1.main: 进度 401/450 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:31:41 [INFO] b1.main: 进度 402/450 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:31:42 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:31:42 [INFO] b1.main: 进度 403/450 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:31:42 [INFO] b1.main: 进度 404/450 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:31:43 [INFO] b1.main: 进度 405/450 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:31:43 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.50: train新增25177(实际0.5000) test新增6300(实际0.5000)
+11:31:43 [INFO] b1.main: 进度 406/450 (失败0): mcar_all_features rate=0.5 median_mode/logistic_regression -> success
+11:31:43 [INFO] b1.main: 进度 407/450 (失败0): mcar_all_features rate=0.5 median_mode/random_forest -> success
+11:31:43 [INFO] b1.main: 进度 408/450 (失败0): mcar_all_features rate=0.5 median_mode/mlp -> success
+11:31:46 [INFO] b1.main: 进度 409/450 (失败0): mcar_all_features rate=0.5 knn/logistic_regression -> success
+11:31:47 [INFO] b1.main: 进度 410/450 (失败0): mcar_all_features rate=0.5 knn/random_forest -> success
+11:31:47 [INFO] b1.main: 进度 411/450 (失败0): mcar_all_features rate=0.5 knn/mlp -> success
+11:31:47 [WARNING] b1.main: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:31:47 [INFO] b1.main: 进度 412/450 (失败0): mcar_all_features rate=0.5 iterative/logistic_regression -> success
+11:31:48 [INFO] b1.main: 进度 413/450 (失败0): mcar_all_features rate=0.5 iterative/random_forest -> success
+11:31:48 [INFO] b1.main: 进度 414/450 (失败0): mcar_all_features rate=0.5 iterative/mlp -> success
+11:31:48 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.60: train新增30212(实际0.6000) test新增7561(实际0.6000)
+11:31:48 [INFO] b1.main: 进度 415/450 (失败0): mcar_all_features rate=0.6 median_mode/logistic_regression -> success
+11:31:49 [INFO] b1.main: 进度 416/450 (失败0): mcar_all_features rate=0.6 median_mode/random_forest -> success
+11:31:49 [INFO] b1.main: 进度 417/450 (失败0): mcar_all_features rate=0.6 median_mode/mlp -> success
+11:31:52 [INFO] b1.main: 进度 418/450 (失败0): mcar_all_features rate=0.6 knn/logistic_regression -> success
+11:31:53 [INFO] b1.main: 进度 419/450 (失败0): mcar_all_features rate=0.6 knn/random_forest -> success
+11:31:53 [INFO] b1.main: 进度 420/450 (失败0): mcar_all_features rate=0.6 knn/mlp -> success
+11:31:53 [INFO] b1.main: 进度 421/450 (失败0): mcar_all_features rate=0.6 iterative/logistic_regression -> success
+11:31:54 [INFO] b1.main: 进度 422/450 (失败0): mcar_all_features rate=0.6 iterative/random_forest -> success
+11:31:54 [INFO] b1.main: 进度 423/450 (失败0): mcar_all_features rate=0.6 iterative/mlp -> success
+11:31:54 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.70: train新增35248(实际0.7000) test新增8821(实际0.7000)
+11:31:54 [INFO] b1.main: 进度 424/450 (失败0): mcar_all_features rate=0.7 median_mode/logistic_regression -> success
+11:31:54 [INFO] b1.main: 进度 425/450 (失败0): mcar_all_features rate=0.7 median_mode/random_forest -> success
+11:31:54 [INFO] b1.main: 进度 426/450 (失败0): mcar_all_features rate=0.7 median_mode/mlp -> success
+11:31:58 [INFO] b1.main: 进度 427/450 (失败0): mcar_all_features rate=0.7 knn/logistic_regression -> success
+11:31:58 [INFO] b1.main: 进度 428/450 (失败0): mcar_all_features rate=0.7 knn/random_forest -> success
+11:31:58 [INFO] b1.main: 进度 429/450 (失败0): mcar_all_features rate=0.7 knn/mlp -> success
+11:31:58 [INFO] b1.main: 进度 430/450 (失败0): mcar_all_features rate=0.7 iterative/logistic_regression -> success
+11:31:59 [INFO] b1.main: 进度 431/450 (失败0): mcar_all_features rate=0.7 iterative/random_forest -> success
+11:31:59 [INFO] b1.main: 进度 432/450 (失败0): mcar_all_features rate=0.7 iterative/mlp -> success
+11:31:59 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.80: train新增40283(实际0.8000) test新增10081(实际0.8000)
+11:31:59 [INFO] b1.main: 进度 433/450 (失败0): mcar_all_features rate=0.8 median_mode/logistic_regression -> success
+11:32:00 [INFO] b1.main: 进度 434/450 (失败0): mcar_all_features rate=0.8 median_mode/random_forest -> success
+11:32:00 [INFO] b1.main: 进度 435/450 (失败0): mcar_all_features rate=0.8 median_mode/mlp -> success
+11:32:03 [INFO] b1.main: 进度 436/450 (失败0): mcar_all_features rate=0.8 knn/logistic_regression -> success
+11:32:03 [INFO] b1.main: 进度 437/450 (失败0): mcar_all_features rate=0.8 knn/random_forest -> success
+11:32:03 [INFO] b1.main: 进度 438/450 (失败0): mcar_all_features rate=0.8 knn/mlp -> success
+11:32:03 [INFO] b1.main: 进度 439/450 (失败0): mcar_all_features rate=0.8 iterative/logistic_regression -> success
+11:32:04 [INFO] b1.main: 进度 440/450 (失败0): mcar_all_features rate=0.8 iterative/random_forest -> success
+11:32:04 [INFO] b1.main: 进度 441/450 (失败0): mcar_all_features rate=0.8 iterative/mlp -> success
+11:32:04 [INFO] b1.main: 掩码 seed=46 pattern=mcar_all_features rate=0.90: train新增45319(实际0.9000) test新增11341(实际0.9000)
+11:32:04 [INFO] b1.main: 进度 442/450 (失败0): mcar_all_features rate=0.9 median_mode/logistic_regression -> success
+11:32:05 [INFO] b1.main: 进度 443/450 (失败0): mcar_all_features rate=0.9 median_mode/random_forest -> success
+11:32:05 [INFO] b1.main: 进度 444/450 (失败0): mcar_all_features rate=0.9 median_mode/mlp -> success
+11:32:07 [INFO] b1.main: 进度 445/450 (失败0): mcar_all_features rate=0.9 knn/logistic_regression -> success
+11:32:07 [INFO] b1.main: 进度 446/450 (失败0): mcar_all_features rate=0.9 knn/random_forest -> success
+11:32:08 [INFO] b1.main: 进度 447/450 (失败0): mcar_all_features rate=0.9 knn/mlp -> success
+11:32:08 [INFO] b1.main: 进度 448/450 (失败0): mcar_all_features rate=0.9 iterative/logistic_regression -> success
+11:32:08 [INFO] b1.main: 进度 449/450 (失败0): mcar_all_features rate=0.9 iterative/random_forest -> success
+11:32:08 [INFO] b1.main: 进度 450/450 (失败0): mcar_all_features rate=0.9 iterative/mlp -> success
+11:32:08 [INFO] b1.main: 正式实验 完成: 共 450 组, 成功 450, 失败 0, 用时 242.3s, 结果: D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\main_results.csv
+11:32:08 [INFO] b1.extension: 数据划分完成: train=3392(test+=0.1518) test=848(test+=0.1521) split_seed=42
+11:32:08 [INFO] b1.extension: 开始正式实验: phase=extension rates=[0.1, 0.2, 0.3, 0.4] patterns=['mcar_all_features', 'concentrated_key_features'] seeds=[52, 53, 54] 总组合数=216
+11:32:08 [INFO] b1.extension: 掩码 seed=52 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:32:08 [INFO] b1.extension: 进度 1/216 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:32:09 [INFO] b1.extension: 进度 2/216 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:32:09 [INFO] b1.extension: 进度 3/216 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:32:10 [INFO] b1.extension: 进度 4/216 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:32:11 [INFO] b1.extension: 进度 5/216 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:32:11 [INFO] b1.extension: 进度 6/216 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:32:11 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:11 [INFO] b1.extension: 进度 7/216 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:32:11 [INFO] b1.extension: 进度 8/216 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:32:12 [INFO] b1.extension: 进度 9/216 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:32:12 [INFO] b1.extension: 掩码 seed=52 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:32:12 [INFO] b1.extension: 进度 10/216 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:32:12 [INFO] b1.extension: 进度 11/216 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:32:12 [INFO] b1.extension: 进度 12/216 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:32:15 [INFO] b1.extension: 进度 13/216 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:32:16 [INFO] b1.extension: 进度 14/216 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:32:16 [INFO] b1.extension: 进度 15/216 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:32:17 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:17 [INFO] b1.extension: 进度 16/216 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:32:18 [INFO] b1.extension: 进度 17/216 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:32:18 [INFO] b1.extension: 进度 18/216 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:32:18 [INFO] b1.extension: 掩码 seed=52 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:32:18 [INFO] b1.extension: 进度 19/216 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:32:19 [INFO] b1.extension: 进度 20/216 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:32:19 [INFO] b1.extension: 进度 21/216 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:32:22 [INFO] b1.extension: 进度 22/216 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:32:22 [INFO] b1.extension: 进度 23/216 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:32:22 [INFO] b1.extension: 进度 24/216 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:32:23 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:23 [INFO] b1.extension: 进度 25/216 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:32:24 [INFO] b1.extension: 进度 26/216 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:32:24 [INFO] b1.extension: 进度 27/216 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:32:24 [INFO] b1.extension: 掩码 seed=52 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:32:24 [INFO] b1.extension: 进度 28/216 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:32:25 [INFO] b1.extension: 进度 29/216 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:32:25 [INFO] b1.extension: 进度 30/216 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:32:27 [INFO] b1.extension: 进度 31/216 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:32:28 [INFO] b1.extension: 进度 32/216 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:32:28 [INFO] b1.extension: 进度 33/216 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:32:28 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:28 [INFO] b1.extension: 进度 34/216 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:32:29 [INFO] b1.extension: 进度 35/216 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:32:29 [INFO] b1.extension: 进度 36/216 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:32:29 [INFO] b1.extension: 掩码 seed=52 pattern=concentrated_key_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:32:29 [INFO] b1.extension: 进度 37/216 (失败0): concentrated_key_features rate=0.1 median_mode/logistic_regression -> success
+11:32:30 [INFO] b1.extension: 进度 38/216 (失败0): concentrated_key_features rate=0.1 median_mode/random_forest -> success
+11:32:30 [INFO] b1.extension: 进度 39/216 (失败0): concentrated_key_features rate=0.1 median_mode/mlp -> success
+11:32:32 [INFO] b1.extension: 进度 40/216 (失败0): concentrated_key_features rate=0.1 knn/logistic_regression -> success
+11:32:32 [INFO] b1.extension: 进度 41/216 (失败0): concentrated_key_features rate=0.1 knn/random_forest -> success
+11:32:32 [INFO] b1.extension: 进度 42/216 (失败0): concentrated_key_features rate=0.1 knn/mlp -> success
+11:32:33 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:33 [INFO] b1.extension: 进度 43/216 (失败0): concentrated_key_features rate=0.1 iterative/logistic_regression -> success
+11:32:33 [INFO] b1.extension: 进度 44/216 (失败0): concentrated_key_features rate=0.1 iterative/random_forest -> success
+11:32:33 [INFO] b1.extension: 进度 45/216 (失败0): concentrated_key_features rate=0.1 iterative/mlp -> success
+11:32:34 [INFO] b1.extension: 掩码 seed=52 pattern=concentrated_key_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:32:34 [INFO] b1.extension: 进度 46/216 (失败0): concentrated_key_features rate=0.2 median_mode/logistic_regression -> success
+11:32:34 [INFO] b1.extension: 进度 47/216 (失败0): concentrated_key_features rate=0.2 median_mode/random_forest -> success
+11:32:34 [INFO] b1.extension: 进度 48/216 (失败0): concentrated_key_features rate=0.2 median_mode/mlp -> success
+11:32:37 [INFO] b1.extension: 进度 49/216 (失败0): concentrated_key_features rate=0.2 knn/logistic_regression -> success
+11:32:38 [INFO] b1.extension: 进度 50/216 (失败0): concentrated_key_features rate=0.2 knn/random_forest -> success
+11:32:38 [INFO] b1.extension: 进度 51/216 (失败0): concentrated_key_features rate=0.2 knn/mlp -> success
+11:32:38 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:38 [INFO] b1.extension: 进度 52/216 (失败0): concentrated_key_features rate=0.2 iterative/logistic_regression -> success
+11:32:38 [INFO] b1.extension: 进度 53/216 (失败0): concentrated_key_features rate=0.2 iterative/random_forest -> success
+11:32:39 [INFO] b1.extension: 进度 54/216 (失败0): concentrated_key_features rate=0.2 iterative/mlp -> success
+11:32:39 [INFO] b1.extension: 掩码 seed=52 pattern=concentrated_key_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:32:39 [INFO] b1.extension: 进度 55/216 (失败0): concentrated_key_features rate=0.3 median_mode/logistic_regression -> success
+11:32:39 [INFO] b1.extension: 进度 56/216 (失败0): concentrated_key_features rate=0.3 median_mode/random_forest -> success
+11:32:39 [INFO] b1.extension: 进度 57/216 (失败0): concentrated_key_features rate=0.3 median_mode/mlp -> success
+11:32:42 [INFO] b1.extension: 进度 58/216 (失败0): concentrated_key_features rate=0.3 knn/logistic_regression -> success
+11:32:43 [INFO] b1.extension: 进度 59/216 (失败0): concentrated_key_features rate=0.3 knn/random_forest -> success
+11:32:43 [INFO] b1.extension: 进度 60/216 (失败0): concentrated_key_features rate=0.3 knn/mlp -> success
+11:32:43 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:43 [INFO] b1.extension: 进度 61/216 (失败0): concentrated_key_features rate=0.3 iterative/logistic_regression -> success
+11:32:44 [INFO] b1.extension: 进度 62/216 (失败0): concentrated_key_features rate=0.3 iterative/random_forest -> success
+11:32:44 [INFO] b1.extension: 进度 63/216 (失败0): concentrated_key_features rate=0.3 iterative/mlp -> success
+11:32:44 [INFO] b1.extension: 掩码 seed=52 pattern=concentrated_key_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:32:44 [INFO] b1.extension: 进度 64/216 (失败0): concentrated_key_features rate=0.4 median_mode/logistic_regression -> success
+11:32:45 [INFO] b1.extension: 进度 65/216 (失败0): concentrated_key_features rate=0.4 median_mode/random_forest -> success
+11:32:45 [INFO] b1.extension: 进度 66/216 (失败0): concentrated_key_features rate=0.4 median_mode/mlp -> success
+11:32:48 [INFO] b1.extension: 进度 67/216 (失败0): concentrated_key_features rate=0.4 knn/logistic_regression -> success
+11:32:48 [INFO] b1.extension: 进度 68/216 (失败0): concentrated_key_features rate=0.4 knn/random_forest -> success
+11:32:48 [INFO] b1.extension: 进度 69/216 (失败0): concentrated_key_features rate=0.4 knn/mlp -> success
+11:32:48 [INFO] b1.extension: 进度 70/216 (失败0): concentrated_key_features rate=0.4 iterative/logistic_regression -> success
+11:32:49 [INFO] b1.extension: 进度 71/216 (失败0): concentrated_key_features rate=0.4 iterative/random_forest -> success
+11:32:49 [INFO] b1.extension: 进度 72/216 (失败0): concentrated_key_features rate=0.4 iterative/mlp -> success
+11:32:49 [INFO] b1.extension: 掩码 seed=53 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:32:49 [INFO] b1.extension: 进度 73/216 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:32:50 [INFO] b1.extension: 进度 74/216 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:32:50 [INFO] b1.extension: 进度 75/216 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:32:51 [INFO] b1.extension: 进度 76/216 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:32:51 [INFO] b1.extension: 进度 77/216 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:32:51 [INFO] b1.extension: 进度 78/216 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:32:52 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:52 [INFO] b1.extension: 进度 79/216 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:32:52 [INFO] b1.extension: 进度 80/216 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:32:52 [INFO] b1.extension: 进度 81/216 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:32:52 [INFO] b1.extension: 掩码 seed=53 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:32:52 [INFO] b1.extension: 进度 82/216 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:32:53 [INFO] b1.extension: 进度 83/216 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:32:53 [INFO] b1.extension: 进度 84/216 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:32:54 [INFO] b1.extension: 进度 85/216 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:32:55 [INFO] b1.extension: 进度 86/216 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:32:55 [INFO] b1.extension: 进度 87/216 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:32:55 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:32:55 [INFO] b1.extension: 进度 88/216 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:32:56 [INFO] b1.extension: 进度 89/216 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:32:56 [INFO] b1.extension: 进度 90/216 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:32:56 [INFO] b1.extension: 掩码 seed=53 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:32:56 [INFO] b1.extension: 进度 91/216 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:32:57 [INFO] b1.extension: 进度 92/216 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:32:57 [INFO] b1.extension: 进度 93/216 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:32:59 [INFO] b1.extension: 进度 94/216 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:33:00 [INFO] b1.extension: 进度 95/216 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:33:00 [INFO] b1.extension: 进度 96/216 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:33:00 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:00 [INFO] b1.extension: 进度 97/216 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:33:01 [INFO] b1.extension: 进度 98/216 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:33:01 [INFO] b1.extension: 进度 99/216 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:33:01 [INFO] b1.extension: 掩码 seed=53 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:33:01 [INFO] b1.extension: 进度 100/216 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:33:01 [INFO] b1.extension: 进度 101/216 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:33:01 [INFO] b1.extension: 进度 102/216 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:33:04 [INFO] b1.extension: 进度 103/216 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:33:05 [INFO] b1.extension: 进度 104/216 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:33:05 [INFO] b1.extension: 进度 105/216 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:33:05 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:05 [INFO] b1.extension: 进度 106/216 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:33:06 [INFO] b1.extension: 进度 107/216 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:33:06 [INFO] b1.extension: 进度 108/216 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:33:06 [INFO] b1.extension: 掩码 seed=53 pattern=concentrated_key_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:33:06 [INFO] b1.extension: 进度 109/216 (失败0): concentrated_key_features rate=0.1 median_mode/logistic_regression -> success
+11:33:07 [INFO] b1.extension: 进度 110/216 (失败0): concentrated_key_features rate=0.1 median_mode/random_forest -> success
+11:33:07 [INFO] b1.extension: 进度 111/216 (失败0): concentrated_key_features rate=0.1 median_mode/mlp -> success
+11:33:08 [INFO] b1.extension: 进度 112/216 (失败0): concentrated_key_features rate=0.1 knn/logistic_regression -> success
+11:33:09 [INFO] b1.extension: 进度 113/216 (失败0): concentrated_key_features rate=0.1 knn/random_forest -> success
+11:33:09 [INFO] b1.extension: 进度 114/216 (失败0): concentrated_key_features rate=0.1 knn/mlp -> success
+11:33:09 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:09 [INFO] b1.extension: 进度 115/216 (失败0): concentrated_key_features rate=0.1 iterative/logistic_regression -> success
+11:33:10 [INFO] b1.extension: 进度 116/216 (失败0): concentrated_key_features rate=0.1 iterative/random_forest -> success
+11:33:10 [INFO] b1.extension: 进度 117/216 (失败0): concentrated_key_features rate=0.1 iterative/mlp -> success
+11:33:10 [INFO] b1.extension: 掩码 seed=53 pattern=concentrated_key_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:33:10 [INFO] b1.extension: 进度 118/216 (失败0): concentrated_key_features rate=0.2 median_mode/logistic_regression -> success
+11:33:10 [INFO] b1.extension: 进度 119/216 (失败0): concentrated_key_features rate=0.2 median_mode/random_forest -> success
+11:33:10 [INFO] b1.extension: 进度 120/216 (失败0): concentrated_key_features rate=0.2 median_mode/mlp -> success
+11:33:13 [INFO] b1.extension: 进度 121/216 (失败0): concentrated_key_features rate=0.2 knn/logistic_regression -> success
+11:33:14 [INFO] b1.extension: 进度 122/216 (失败0): concentrated_key_features rate=0.2 knn/random_forest -> success
+11:33:14 [INFO] b1.extension: 进度 123/216 (失败0): concentrated_key_features rate=0.2 knn/mlp -> success
+11:33:14 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:14 [INFO] b1.extension: 进度 124/216 (失败0): concentrated_key_features rate=0.2 iterative/logistic_regression -> success
+11:33:15 [INFO] b1.extension: 进度 125/216 (失败0): concentrated_key_features rate=0.2 iterative/random_forest -> success
+11:33:15 [INFO] b1.extension: 进度 126/216 (失败0): concentrated_key_features rate=0.2 iterative/mlp -> success
+11:33:15 [INFO] b1.extension: 掩码 seed=53 pattern=concentrated_key_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:33:15 [INFO] b1.extension: 进度 127/216 (失败0): concentrated_key_features rate=0.3 median_mode/logistic_regression -> success
+11:33:15 [INFO] b1.extension: 进度 128/216 (失败0): concentrated_key_features rate=0.3 median_mode/random_forest -> success
+11:33:16 [INFO] b1.extension: 进度 129/216 (失败0): concentrated_key_features rate=0.3 median_mode/mlp -> success
+11:33:19 [INFO] b1.extension: 进度 130/216 (失败0): concentrated_key_features rate=0.3 knn/logistic_regression -> success
+11:33:19 [INFO] b1.extension: 进度 131/216 (失败0): concentrated_key_features rate=0.3 knn/random_forest -> success
+11:33:20 [INFO] b1.extension: 进度 132/216 (失败0): concentrated_key_features rate=0.3 knn/mlp -> success
+11:33:20 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:20 [INFO] b1.extension: 进度 133/216 (失败0): concentrated_key_features rate=0.3 iterative/logistic_regression -> success
+11:33:20 [INFO] b1.extension: 进度 134/216 (失败0): concentrated_key_features rate=0.3 iterative/random_forest -> success
+11:33:20 [INFO] b1.extension: 进度 135/216 (失败0): concentrated_key_features rate=0.3 iterative/mlp -> success
+11:33:20 [INFO] b1.extension: 掩码 seed=53 pattern=concentrated_key_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:33:21 [INFO] b1.extension: 进度 136/216 (失败0): concentrated_key_features rate=0.4 median_mode/logistic_regression -> success
+11:33:21 [INFO] b1.extension: 进度 137/216 (失败0): concentrated_key_features rate=0.4 median_mode/random_forest -> success
+11:33:21 [INFO] b1.extension: 进度 138/216 (失败0): concentrated_key_features rate=0.4 median_mode/mlp -> success
+11:33:24 [INFO] b1.extension: 进度 139/216 (失败0): concentrated_key_features rate=0.4 knn/logistic_regression -> success
+11:33:25 [INFO] b1.extension: 进度 140/216 (失败0): concentrated_key_features rate=0.4 knn/random_forest -> success
+11:33:25 [INFO] b1.extension: 进度 141/216 (失败0): concentrated_key_features rate=0.4 knn/mlp -> success
+11:33:25 [INFO] b1.extension: 进度 142/216 (失败0): concentrated_key_features rate=0.4 iterative/logistic_regression -> success
+11:33:26 [INFO] b1.extension: 进度 143/216 (失败0): concentrated_key_features rate=0.4 iterative/random_forest -> success
+11:33:26 [INFO] b1.extension: 进度 144/216 (失败0): concentrated_key_features rate=0.4 iterative/mlp -> success
+11:33:26 [INFO] b1.extension: 掩码 seed=54 pattern=mcar_all_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:33:26 [INFO] b1.extension: 进度 145/216 (失败0): mcar_all_features rate=0.1 median_mode/logistic_regression -> success
+11:33:27 [INFO] b1.extension: 进度 146/216 (失败0): mcar_all_features rate=0.1 median_mode/random_forest -> success
+11:33:27 [INFO] b1.extension: 进度 147/216 (失败0): mcar_all_features rate=0.1 median_mode/mlp -> success
+11:33:28 [INFO] b1.extension: 进度 148/216 (失败0): mcar_all_features rate=0.1 knn/logistic_regression -> success
+11:33:28 [INFO] b1.extension: 进度 149/216 (失败0): mcar_all_features rate=0.1 knn/random_forest -> success
+11:33:28 [INFO] b1.extension: 进度 150/216 (失败0): mcar_all_features rate=0.1 knn/mlp -> success
+11:33:29 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:29 [INFO] b1.extension: 进度 151/216 (失败0): mcar_all_features rate=0.1 iterative/logistic_regression -> success
+11:33:29 [INFO] b1.extension: 进度 152/216 (失败0): mcar_all_features rate=0.1 iterative/random_forest -> success
+11:33:29 [INFO] b1.extension: 进度 153/216 (失败0): mcar_all_features rate=0.1 iterative/mlp -> success
+11:33:29 [INFO] b1.extension: 掩码 seed=54 pattern=mcar_all_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:33:29 [INFO] b1.extension: 进度 154/216 (失败0): mcar_all_features rate=0.2 median_mode/logistic_regression -> success
+11:33:30 [INFO] b1.extension: 进度 155/216 (失败0): mcar_all_features rate=0.2 median_mode/random_forest -> success
+11:33:30 [INFO] b1.extension: 进度 156/216 (失败0): mcar_all_features rate=0.2 median_mode/mlp -> success
+11:33:32 [INFO] b1.extension: 进度 157/216 (失败0): mcar_all_features rate=0.2 knn/logistic_regression -> success
+11:33:33 [INFO] b1.extension: 进度 158/216 (失败0): mcar_all_features rate=0.2 knn/random_forest -> success
+11:33:33 [INFO] b1.extension: 进度 159/216 (失败0): mcar_all_features rate=0.2 knn/mlp -> success
+11:33:33 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:33 [INFO] b1.extension: 进度 160/216 (失败0): mcar_all_features rate=0.2 iterative/logistic_regression -> success
+11:33:34 [INFO] b1.extension: 进度 161/216 (失败0): mcar_all_features rate=0.2 iterative/random_forest -> success
+11:33:34 [INFO] b1.extension: 进度 162/216 (失败0): mcar_all_features rate=0.2 iterative/mlp -> success
+11:33:34 [INFO] b1.extension: 掩码 seed=54 pattern=mcar_all_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:33:34 [INFO] b1.extension: 进度 163/216 (失败0): mcar_all_features rate=0.3 median_mode/logistic_regression -> success
+11:33:34 [INFO] b1.extension: 进度 164/216 (失败0): mcar_all_features rate=0.3 median_mode/random_forest -> success
+11:33:35 [INFO] b1.extension: 进度 165/216 (失败0): mcar_all_features rate=0.3 median_mode/mlp -> success
+11:33:37 [INFO] b1.extension: 进度 166/216 (失败0): mcar_all_features rate=0.3 knn/logistic_regression -> success
+11:33:38 [INFO] b1.extension: 进度 167/216 (失败0): mcar_all_features rate=0.3 knn/random_forest -> success
+11:33:38 [INFO] b1.extension: 进度 168/216 (失败0): mcar_all_features rate=0.3 knn/mlp -> success
+11:33:38 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:38 [INFO] b1.extension: 进度 169/216 (失败0): mcar_all_features rate=0.3 iterative/logistic_regression -> success
+11:33:39 [INFO] b1.extension: 进度 170/216 (失败0): mcar_all_features rate=0.3 iterative/random_forest -> success
+11:33:39 [INFO] b1.extension: 进度 171/216 (失败0): mcar_all_features rate=0.3 iterative/mlp -> success
+11:33:39 [INFO] b1.extension: 掩码 seed=54 pattern=mcar_all_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:33:40 [INFO] b1.extension: 进度 172/216 (失败0): mcar_all_features rate=0.4 median_mode/logistic_regression -> success
+11:33:40 [INFO] b1.extension: 进度 173/216 (失败0): mcar_all_features rate=0.4 median_mode/random_forest -> success
+11:33:41 [INFO] b1.extension: 进度 174/216 (失败0): mcar_all_features rate=0.4 median_mode/mlp -> success
+11:33:44 [INFO] b1.extension: 进度 175/216 (失败0): mcar_all_features rate=0.4 knn/logistic_regression -> success
+11:33:45 [INFO] b1.extension: 进度 176/216 (失败0): mcar_all_features rate=0.4 knn/random_forest -> success
+11:33:45 [INFO] b1.extension: 进度 177/216 (失败0): mcar_all_features rate=0.4 knn/mlp -> success
+11:33:45 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:45 [INFO] b1.extension: 进度 178/216 (失败0): mcar_all_features rate=0.4 iterative/logistic_regression -> success
+11:33:46 [INFO] b1.extension: 进度 179/216 (失败0): mcar_all_features rate=0.4 iterative/random_forest -> success
+11:33:46 [INFO] b1.extension: 进度 180/216 (失败0): mcar_all_features rate=0.4 iterative/mlp -> success
+11:33:46 [INFO] b1.extension: 掩码 seed=54 pattern=concentrated_key_features rate=0.10: train新增5035(实际0.1000) test新增1260(实际0.1000)
+11:33:46 [INFO] b1.extension: 进度 181/216 (失败0): concentrated_key_features rate=0.1 median_mode/logistic_regression -> success
+11:33:47 [INFO] b1.extension: 进度 182/216 (失败0): concentrated_key_features rate=0.1 median_mode/random_forest -> success
+11:33:47 [INFO] b1.extension: 进度 183/216 (失败0): concentrated_key_features rate=0.1 median_mode/mlp -> success
+11:33:49 [INFO] b1.extension: 进度 184/216 (失败0): concentrated_key_features rate=0.1 knn/logistic_regression -> success
+11:33:49 [INFO] b1.extension: 进度 185/216 (失败0): concentrated_key_features rate=0.1 knn/random_forest -> success
+11:33:50 [INFO] b1.extension: 进度 186/216 (失败0): concentrated_key_features rate=0.1 knn/mlp -> success
+11:33:50 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:50 [INFO] b1.extension: 进度 187/216 (失败0): concentrated_key_features rate=0.1 iterative/logistic_regression -> success
+11:33:51 [INFO] b1.extension: 进度 188/216 (失败0): concentrated_key_features rate=0.1 iterative/random_forest -> success
+11:33:51 [INFO] b1.extension: 进度 189/216 (失败0): concentrated_key_features rate=0.1 iterative/mlp -> success
+11:33:51 [INFO] b1.extension: 掩码 seed=54 pattern=concentrated_key_features rate=0.20: train新增10071(实际0.2000) test新增2520(实际0.2000)
+11:33:51 [INFO] b1.extension: 进度 190/216 (失败0): concentrated_key_features rate=0.2 median_mode/logistic_regression -> success
+11:33:52 [INFO] b1.extension: 进度 191/216 (失败0): concentrated_key_features rate=0.2 median_mode/random_forest -> success
+11:33:52 [INFO] b1.extension: 进度 192/216 (失败0): concentrated_key_features rate=0.2 median_mode/mlp -> success
+11:33:55 [INFO] b1.extension: 进度 193/216 (失败0): concentrated_key_features rate=0.2 knn/logistic_regression -> success
+11:33:55 [INFO] b1.extension: 进度 194/216 (失败0): concentrated_key_features rate=0.2 knn/random_forest -> success
+11:33:56 [INFO] b1.extension: 进度 195/216 (失败0): concentrated_key_features rate=0.2 knn/mlp -> success
+11:33:56 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:33:56 [INFO] b1.extension: 进度 196/216 (失败0): concentrated_key_features rate=0.2 iterative/logistic_regression -> success
+11:33:57 [INFO] b1.extension: 进度 197/216 (失败0): concentrated_key_features rate=0.2 iterative/random_forest -> success
+11:33:57 [INFO] b1.extension: 进度 198/216 (失败0): concentrated_key_features rate=0.2 iterative/mlp -> success
+11:33:57 [INFO] b1.extension: 掩码 seed=54 pattern=concentrated_key_features rate=0.30: train新增15106(实际0.3000) test新增3780(实际0.3000)
+11:33:57 [INFO] b1.extension: 进度 199/216 (失败0): concentrated_key_features rate=0.3 median_mode/logistic_regression -> success
+11:33:58 [INFO] b1.extension: 进度 200/216 (失败0): concentrated_key_features rate=0.3 median_mode/random_forest -> success
+11:33:58 [INFO] b1.extension: 进度 201/216 (失败0): concentrated_key_features rate=0.3 median_mode/mlp -> success
+11:34:01 [INFO] b1.extension: 进度 202/216 (失败0): concentrated_key_features rate=0.3 knn/logistic_regression -> success
+11:34:02 [INFO] b1.extension: 进度 203/216 (失败0): concentrated_key_features rate=0.3 knn/random_forest -> success
+11:34:02 [INFO] b1.extension: 进度 204/216 (失败0): concentrated_key_features rate=0.3 knn/mlp -> success
+11:34:02 [WARNING] b1.extension: 插补警告 imputer=iterative: [IterativeImputer] Early stopping criterion not reached.
+11:34:02 [INFO] b1.extension: 进度 205/216 (失败0): concentrated_key_features rate=0.3 iterative/logistic_regression -> success
+11:34:03 [INFO] b1.extension: 进度 206/216 (失败0): concentrated_key_features rate=0.3 iterative/random_forest -> success
+11:34:03 [INFO] b1.extension: 进度 207/216 (失败0): concentrated_key_features rate=0.3 iterative/mlp -> success
+11:34:03 [INFO] b1.extension: 掩码 seed=54 pattern=concentrated_key_features rate=0.40: train新增20142(实际0.4000) test新增5040(实际0.4000)
+11:34:03 [INFO] b1.extension: 进度 208/216 (失败0): concentrated_key_features rate=0.4 median_mode/logistic_regression -> success
+11:34:04 [INFO] b1.extension: 进度 209/216 (失败0): concentrated_key_features rate=0.4 median_mode/random_forest -> success
+11:34:04 [INFO] b1.extension: 进度 210/216 (失败0): concentrated_key_features rate=0.4 median_mode/mlp -> success
+11:34:07 [INFO] b1.extension: 进度 211/216 (失败0): concentrated_key_features rate=0.4 knn/logistic_regression -> success
+11:34:08 [INFO] b1.extension: 进度 212/216 (失败0): concentrated_key_features rate=0.4 knn/random_forest -> success
+11:34:08 [INFO] b1.extension: 进度 213/216 (失败0): concentrated_key_features rate=0.4 knn/mlp -> success
+11:34:08 [INFO] b1.extension: 进度 214/216 (失败0): concentrated_key_features rate=0.4 iterative/logistic_regression -> success
+11:34:09 [INFO] b1.extension: 进度 215/216 (失败0): concentrated_key_features rate=0.4 iterative/random_forest -> success
+11:34:09 [INFO] b1.extension: 进度 216/216 (失败0): concentrated_key_features rate=0.4 iterative/mlp -> success
+11:34:09 [INFO] b1.extension: 正式实验 完成: 共 216 组, 成功 216, 失败 0, 用时 121.1s, 结果: D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\extension_results.csv
+[formal] 配置: D:\Study\机器学习\FinalWork\B1-Framingham\config\experiment.yaml
+[formal] 正式多种子实验: 主种子 [42, 43, 44, 45, 46], 扩展种子 [52, 53, 54], model_seed=2026
+[formal] 环境记录: D:\Study\机器学习\FinalWork\B1-Framingham\outputs\reports\environment.txt
+[formal] 主实验完成: 共 450 组, 失败 0, 用时 242.3s -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\main_results.csv
+[formal] 扩展实验完成: 共 216 组, 失败 0, 用时 121.1s -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\extension_results.csv
+[formal] 汇总表: main_summary_by_rate_formal.csv -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\main_summary_by_rate_formal.csv
+[formal] 汇总表: main_degradation_boundaries_formal.csv -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\main_degradation_boundaries_formal.csv
+[formal] 汇总表: extension_summary_by_pattern_formal.csv -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\extension_summary_by_pattern_formal.csv
+[formal] 汇总表: extension_degradation_boundaries_formal.csv -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\extension_degradation_boundaries_formal.csv
+[formal] 汇总表: imputation_error_summary.csv -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\tables\imputation_error_summary_formal.csv
+[formal] 图表: 03_main_auc_by_model_imputer -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\figures\03_main_auc_by_model_imputer_formal.png
+[formal] 图表: 04_main_accuracy_curves -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\figures\04_main_accuracy_curves_formal.png
+[formal] 图表: 05_main_balanced_accuracy_curves -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\figures\05_main_balanced_accuracy_curves_formal.png
+[formal] 图表: 06_extension_auc_pattern_comparison -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\figures\06_extension_auc_pattern_comparison_formal.png
+[formal] 图表: 07_imputation_error_curves -> D:\Study\机器学习\FinalWork\B1-Framingham\outputs\figures\07_imputation_error_curves_formal.png
+[formal] 运行摘要: D:\Study\机器学习\FinalWork\B1-Framingham\outputs\reports\formal_run_summary.json
+
+[formal] ===== 正式实验 汇总 =====
+  组合总数: 666（预期 666），成功 666，失败 0
+  正式实验全部成功。可进行统一分析与报告撰写。
