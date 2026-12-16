@@ -239,3 +239,46 @@ def test_imputation_errors_with_real_pipeline(synthetic_xy):
         continuous_cols=CONT,
     )
     assert res["pooled"]["n_cells"] == int(m_test[CONT].to_numpy().sum())
+
+
+def test_scaler_fit_uses_train_only_statistics():
+    rng = np.random.default_rng(11)
+    X_train = rng.normal(5.0, 2.0, (120, 3))
+    X_train[:30, 0] = np.nan
+    X_test = rng.normal(50.0, 1.0, (20, 3))
+
+    scaler = NaNStandardScaler().fit(X_train)
+    assert np.allclose(scaler.mean_, np.nanmean(X_train, axis=0))
+    assert np.allclose(scaler.scale_, np.nanstd(X_train, axis=0))
+
+    expected = (X_test - np.nanmean(X_train, axis=0)) / np.where(
+        np.nanstd(X_train, axis=0) > 0, np.nanstd(X_train, axis=0), 1.0
+    )
+    assert np.allclose(scaler.transform(X_test), expected, equal_nan=True)
+
+
+def test_preprocessor_90pct_missing_outputs_18_cols_no_nan(synthetic_xy):
+    X, _ = synthetic_xy
+    X_train_m, X_test_m = _masked_pair(X, rate=0.9, seed=42)
+    for name in VALID_IMPUTERS:
+        pre = build_preprocessor(name, 2026, CONT, CAT, {}, binary_cols=BIN)
+        Z_train = pre.fit(X_train_m).transform(X_train_m)
+        Z_test = pre.transform(X_test_m)
+        assert Z_train.shape[1] == 18, f"{name} 训练输出维度 {Z_train.shape[1]}"
+        assert Z_test.shape[1] == 18, f"{name} 测试输出维度 {Z_test.shape[1]}"
+        assert np.isfinite(Z_train).all(), f"{name} 训练输出含 NaN/Inf"
+        assert np.isfinite(Z_test).all(), f"{name} 测试输出含 NaN/Inf"
+
+
+def test_binary_columns_stay_zero_or_one_at_90pct_missing(synthetic_xy):
+    X, _ = synthetic_xy
+    X_train_m, X_test_m = _masked_pair(X, rate=0.9, seed=42)
+    pre = build_preprocessor("median_mode", 2026, CONT, CAT, {}, binary_cols=BIN)
+    pre.fit(X_train_m)
+    Z_train = pre.transform(X_train_m)
+    Z_test = pre.transform(X_test_m)
+    names = list(pre.get_feature_names_out())
+    for col in BIN:
+        idx = names.index(f"bin__{col}")
+        assert set(np.unique(Z_train[:, idx])) <= {0.0, 1.0}
+        assert set(np.unique(Z_test[:, idx])) <= {0.0, 1.0}
