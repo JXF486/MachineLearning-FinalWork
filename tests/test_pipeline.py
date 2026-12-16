@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from b1_framingham import data as data_mod
+from b1_framingham.experiment import build_summary_tables
 from b1_framingham.imputers import compute_imputation_errors
 from b1_framingham.metrics import detect_degradation_boundary, evaluate_classifier
 from b1_framingham.missingness import (
@@ -177,3 +178,52 @@ def test_imputation_error_end_to_end_alignment(synthetic_xy):
     assert res["pooled"]["n_cells"] == int(m_test[CONT].to_numpy().sum())
     # median 插补的还原值应等于训练集（插补后分布的）中位数附近，而不是测试集真值
     assert res["pooled"]["n_cells"] > 0
+
+
+def test_summary_excludes_reused_baseline_rows(tmp_path):
+    """0% 基线的复用副本不计入 n_runs，也不参与 4/5 方向校验。"""
+    rows = []
+
+    def add(rate, seed, auc, reused=False):
+        rows.append(
+            {
+                "experiment_type": "main",
+                "status": "success",
+                "missing_pattern": PATTERN_MCAR,
+                "imputer": "median_mode",
+                "model": "logistic_regression",
+                "target_simulated_missing_rate": rate,
+                "mask_seed": seed,
+                "roc_auc": auc,
+                "accuracy": 0.8,
+                "balanced_accuracy": 0.5,
+                "recall": 0.1,
+                "f1": 0.1,
+                "average_precision": 0.3,
+                "is_reused_baseline": reused,
+            }
+        )
+
+    add(0.0, 42, 0.70)
+    for seed in (43, 44, 45, 46):
+        add(0.0, seed, 0.70, reused=True)
+    for seed in (42, 43, 44, 45, 46):
+        add(0.1, seed, 0.60)
+    for seed in (42, 43, 44, 45, 46):
+        add(0.2, seed, 0.60)
+
+    cfg = {
+        "_project_root": str(tmp_path),
+        "metrics": {"degradation_drop": 0.05, "rebound_tolerance": 0.02},
+    }
+    paths = build_summary_tables(pd.DataFrame(rows), [], cfg, phases=("main",))
+
+    summary = pd.read_csv(paths["main_summary_by_rate.csv"])
+    n_by_rate = summary.set_index("target_simulated_missing_rate")["n_runs"]
+    assert n_by_rate.loc[0.0] == 1  # 只有首个种子是独立运行
+    assert n_by_rate.loc[0.1] == 5
+
+    bounds = pd.read_csv(paths["main_degradation_boundaries.csv"])
+    cliff = bounds["cliff_candidates"].iloc[0]
+    assert "0.0->0.1" in cliff
+    assert "dir=" not in cliff  # 基线仅 1 条独立运行，无法做 4/5 方向校验

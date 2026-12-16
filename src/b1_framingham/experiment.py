@@ -559,11 +559,19 @@ def build_summary_tables(
         sub = results_df[(results_df["experiment_type"] == phase) & (results_df["status"] == "success")]
         if sub.empty:
             continue
+        # 0% 基线在多种子模式下仅首个 mask_seed 实际训练，其余行是复用副本。
+        # 协议 §4.3 明确复用行“不计独立重复”：汇总统计与断崖方向校验只用独立运行。
+        reuse_flag = sub.get("is_reused_baseline", pd.Series(False, index=sub.index))
+        if reuse_flag.dtype == object:
+            reuse_flag = reuse_flag.astype(str).str.strip().str.lower().isin({"true", "1"})
+        stat_sub = sub[~reuse_flag.astype(bool)]
+        if stat_sub.empty:
+            stat_sub = sub
         names = {k: _suffixed(v, name_suffix) for k, v in _SUMMARY_FILENAMES[phase].items()}
 
         # ---- 按缺失率/模式汇总均值±标准差 ----
         rows = []
-        for keys, g in sub.groupby(
+        for keys, g in stat_sub.groupby(
             ["missing_pattern", "imputer", "model", "target_simulated_missing_rate"],
             dropna=False,
         ):
@@ -593,18 +601,21 @@ def build_summary_tables(
         # 扩展实验 3 个种子无法满足 4/5，方向校验仅用于主实验（Word 方案原文口径）。
         repeat_aucs = None
         if phase == "main":
-            piv = sub.pivot_table(
+            piv = stat_sub.pivot_table(
                 index="target_simulated_missing_rate",
                 columns="mask_seed",
                 values="roc_auc",
                 aggfunc="mean",
             )
-            piv = piv.dropna(axis=1)  # 剔除含失败组合的种子，保证每条重复曲线完整
             if piv.shape[1] >= 2:
-                repeat_aucs = {
-                    float(r): [float(v) for v in piv.loc[r].tolist()] for r in piv.index
-                }
-        for keys, g in sub.groupby(["missing_pattern", "imputer", "model"], dropna=False):
+                # 逐缺失率收集可用（未失败、非复用）的种子结果；0% 只有 1 条独立运行，
+                # 其相邻梯度在 detect_degradation_boundary 中会自动跳过方向校验。
+                repeat_aucs = {}
+                for r in piv.index:
+                    vals = [float(v) for v in piv.loc[r].tolist() if pd.notna(v)]
+                    if vals:
+                        repeat_aucs[float(r)] = vals
+        for keys, g in stat_sub.groupby(["missing_pattern", "imputer", "model"], dropna=False):
             curve = (
                 g.groupby("target_simulated_missing_rate")["roc_auc"]
                 .mean()
