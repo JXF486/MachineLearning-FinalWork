@@ -8,7 +8,7 @@
 
 | 成员 | 源码（src/b1_framingham/） | 脚本（scripts/） | 测试（tests/） | 数据/文档/产出 |
 |---|---|---|---|---|
-| **A** 项目负责人 40% | `models.py`、`metrics.py`、`experiment.py`、`config.py`、`utils.py`、`plotting.py`、`split.py`(集成口径) | `run_pilot.py`、`run_smoke_test.py` | `test_models.py`、`test_config.py`、`test_pipeline.py`、`conftest.py` | `config/experiment.yaml`、`README.md`、`docs/experiment_protocol.md`、`docs/decision_log.md`、`docs/merge_review_*.md`、`outputs/tables/main_*.csv`、`docs/pilot_validation_report.md` |
+| **A** 项目负责人 40% | `models.py`、`metrics.py`、`experiment.py`、`config.py`、`utils.py`、`plotting.py`、`split.py`(集成口径) | `run_pilot.py`、`run_smoke_test.py`、`verify_formal_consistency.py` | `test_models.py`、`test_config.py`、`test_pipeline.py`、`conftest.py` | `config/experiment.yaml`、`README.md`、`docs/experiment_protocol.md`、`docs/decision_log.md`、`docs/merge_review_*.md`、`outputs/tables/main_*.csv`、`docs/pilot_validation_report.md`、`docs/formal_results_analysis.md`、`docs/report/` |
 | **B** 数据与缺失机制 30% | `data.py`、`split.py`、`missingness.py` | `download_data.py`、`inspect_dataset.py`、`analyze_missingness.py` | `test_data.py`、`test_missingness.py` | `data/raw/`(SOURCE.md+CSV)、`docs/data_dictionary.md`、`outputs/reports/dataset_audit.*`、`outputs/figures/01、02`、`outputs/tables/eda/`、`outputs/figures/eda/`、`notebooks/01_data_exploration.ipynb`、`docs/report_sections/member_b_report_section.md` |
 | **C** 插补方法 30% | `imputers.py`、`preprocessing.py` | （随 A 学习 run_pilot 中插补分支） | `test_imputers.py` | `outputs/tables/imputation_error_summary.csv`、`outputs/figures/07`、`analysis/`（探索性误差分析，非正式结果）、`docs/report_sections/成员C_插补方法报告部分.docx`、插补算法说明与参数验证记录 |
 
