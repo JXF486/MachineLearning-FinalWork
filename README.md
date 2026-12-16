@@ -92,6 +92,8 @@ B1-Framingham/
 │   ├── member_ownership.md        # 三人文件归属
 │   ├── merge_review_2026-12-13.md # B/C 合并复审报告
 │   ├── pilot_validation_report.md # Pilot 验证报告
+│   ├── formal_results_analysis.md # 正式 666 组结果分析（Q1–Q3/断崖）
+│   ├── report/                    # 实验报告初版（report_v0.1.md）与说明
 │   └── report_sections/           # B/C 报告章节原稿与使用说明
 ├── src/b1_framingham/         # 核心模块（config/utils/data/split/missingness/
 │                              # preprocessing/imputers/models/metrics/experiment/plotting）
@@ -138,6 +140,7 @@ B1-Framingham/
 | `outputs/reports/environment.txt` | 环境版本与数据 SHA-256 |
 | `outputs/figures/01–07_*.png` | 规定图表（审计 2 张 + 实验 5 类） |
 | `outputs/logs/*.log` | 逐组合进度、掩码统计、警告与失败 traceback |
+| `docs/report/report_v0.1.md` | 实验报告初版（20–25 页目标；数字已按正式 666 组填实，排版待统稿） |
 
 失败处理：任何单组失败都会保留 `status=failed`、`error_message` 与完整 traceback
 （日志内），批量任务继续执行；重跑时旧结果归档不删除。
