@@ -279,6 +279,12 @@ python scripts/run_pilot.py --config config/experiment.yaml --formal
 
 环境：Python 3.12.10、numpy 2.5.4、pandas 3.1.1、scikit-learn 1.9.1、matplotlib 3.11.2。完整版本与数据哈希见 `outputs/reports/environment.txt`，运行日志见 `outputs/logs/`。
 
+### 4.6 运行成本与失败处理
+
+正式 666 组在单机 CPU 环境（Windows 11，未使用 GPU）下耗时约 6 分 06 秒，平均约 0.55 秒/组；RF 的 `n_jobs=-1` 使用多核，LR/MLP 为单线程。每组记录 `fit_seconds`、`predict_seconds`、`model_n_iter`、`fit_warnings`、`imputer_warnings`，可定位慢组与收敛异常。
+
+失败处理遵循“不静默跳过”：单组异常会写入 `status=failed` 与 `error_message`，完整 traceback 落在 `outputs/logs/{main,extension}_formal_*.log`，批量任务继续；重跑时旧结果 CSV 自动归档到 `outputs/tables/archive/`，不手工删除。本次 666 组 0 失败，因此没有失败记录需要分析。
+
 ---
 
 ## 五、实验结果与分析
@@ -609,4 +615,23 @@ python scripts/run_pilot.py --config config/experiment.yaml --formal   # 666 组
 | totChol | mg/dL | 40.038 | 40.162 | 35.362 | median |
 
 跨特征 pooled（训练集标准化空间）MAE：iterative **0.764**、knn 0.867、median_mode 0.938。逐特征最优次数为 median 5/8、iterative 3/8，但 pooled 误差由高量纲/高偏态变量的尾部误差主导，因此 pooled 排序与逐特征排序并不一致——这也是“不能只用单一误差指标评价插补器”的直接例证。
+
+---
+
+## 附录 D　课程 B1 要求对照
+
+| 课程要求 | 本报告对应内容 | 证据 |
+|---|---|---|
+| 真实医学结构化数据 | Framingham 教学子集 4,240 × 16，SHA-256 固定 | §2.1；`data/raw/SOURCE.md` |
+| ≥5 个连续缺失率梯度 | 0%–90% 共 10 档 | §4.1；`main_results.csv` |
+| ≥3 种分类模型 | LR、RF、MLP | §3.3；`model` 列 |
+| ≥2 种缺失值处理方法 | 中位数/众数、KNN、迭代（3 种） | §3.2；`imputer` 列 |
+| 缺失率—Accuracy/AUC 曲线 | 图 5-1（AUC）、图 5-2（Accuracy）、图 5-3（BA） | §5.1；`outputs/figures/03–05_*_formal.png` |
+| 标注性能断崖临界区间 | 按 0.05/0.02/4-of-5 判据逐组判定，如实报告 LR/RF 无断崖 | §5.4；`main_degradation_boundaries_formal.csv` |
+| 结合算法原理分析抗缺失差异 | LR 方差压缩、RF 分布式决策、MLP 容量—样本错配 | §5.8 |
+| 进一步探究：均匀 vs 集中缺失 | 4 档预算 × 2 模式 × 3 seeds | §5.3；`extension_summary_by_pattern_formal.csv` |
+| 20–25 页、规范格式 | 本初版含封面、摘要、六章、参考文献、贡献说明与附录；Word/PDF 排版待统稿 | `docs/report/README.md` |
+| 个人贡献说明与比例 | 三人模块、工作内容、暂定 40/30/30 | 末节“个人贡献说明” |
+
+> 说明：本表用于自查覆盖度，不替代正文论证；具体数值与结论以正文和 CSV 为准。
 
