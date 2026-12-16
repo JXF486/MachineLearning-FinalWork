@@ -50,3 +50,4 @@ python analysis/plot_imputation_compare.py \
 
 因此 `docs/report_sections/成员C_插补方法报告部分.docx` 的 5.C.1 数值与结论需由成员 C
 按正式表更新；在更新前，以 `outputs/tables/imputation_error_summary.csv` 为准。
+（2026-12-15 成员 C 已完成更新，5.C.3 也已用扩展表填实；本目录继续保留为探索性记录。）
